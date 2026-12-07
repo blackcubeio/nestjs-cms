@@ -15,7 +15,8 @@ import {
 } from '@blackcube/dcore';
 import { type IHandlerClass, Locale, SpecialText, SsrRouteProvider } from '@blackcube/ssr';
 import { type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
-import { DiscoveryModule } from '@nestjs/core';
+import { APP_FILTER, DiscoveryModule } from '@nestjs/core';
+import { CmsExceptionFilter } from './filters/cms-exception.filter';
 import { LlmFullHandler } from './handlers/llm-full.handler';
 import { LlmHandler } from './handlers/llm.handler';
 import { MdHandler } from './handlers/md.handler';
@@ -37,6 +38,8 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
  * application, under those of the configuration. `HandlerDescriptorFactory` of `@blackcube/dcore` reads it.
  *
  * The routing middleware is mounted on the root of the application: it sees every request, with its URL whole.
+ * `CmsExceptionFilter` is a filter of the whole application: the error pages of the CMS answer a route nothing
+ * answers and an error thrown anywhere, when the registry holds an error handler for their status.
  */
 @Module({
     imports: [
@@ -52,6 +55,11 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
         RedirectHandler,
         RobotsHandler,
         SitemapHandler,
+        SsrRoutingMiddleware,
+        {
+            provide: APP_FILTER,
+            useClass: CmsExceptionFilter,
+        },
         {
             provide: JsonLdBuilder,
             useFactory: (): JsonLdBuilder => new JsonLdBuilder(),

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Dcore, HandlerDescriptorFactory, JsonLdBuilder } from '@blackcube/dcore';
+import { Dcore, Entities, HandlerDescriptorFactory, type IHandlerData, JsonLdBuilder, Xeo } from '@blackcube/dcore';
 import { AbstractSsrRouting, type IRequestUri, Locale } from '@blackcube/ssr';
 import { Inject, Injectable, type NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Response } from 'express';
@@ -62,10 +62,58 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
         }
     }
 
+    /**
+     * Write the SEO data of an error page on the request and in the `locals` of the response: the Xeo of the first
+     * Content or Tag its handler is given, without JSON-LD (`YiiFallbackHandler`, `YiiThrowableResponseFactory`:
+     * `new XeoInjection($element, $request)`).
+     */
+    async prepareErrorDispatch(request: ISsrRequest, response: Response, data: IHandlerData): Promise<void> {
+        const element = (Object.values(data) as unknown[])
+            .find((value) => value instanceof Entities.Content === true || value instanceof Entities.Tag === true) as Entities.Content | Entities.Tag | undefined;
+        const xeo = element === undefined ? null : await Xeo.from(element);
+
+        if (xeo !== null) {
+            this.expandXeoLinks(xeo, RequestUri.from(request).host);
+
+            const ogUrl = xeo.canonicalLink !== null ? xeo.canonicalLink.getHref() : RequestUri.toUrl(request);
+
+            request.xeo = xeo;
+            request.ogUrl = ogUrl;
+            response.locals.xeo = xeo;
+            response.locals.ogUrl = ogUrl;
+        }
+    }
+
+    /**
+     * Take back what was written for the page of a request, when an error is answered in its place: its SEO data,
+     * and the `Link` header of its markdown version — the PHP adds it to the answer of the handler only.
+     */
+    resetDispatch(request: ISsrRequest, response: Response): void {
+        if (request.mdAlternateUrl !== undefined) {
+            const link = this.formatMdAlternateLink(request.mdAlternateUrl);
+            const links = [response.getHeader('Link') ?? []].flat().map(String).filter((value) => value !== link);
+
+            if (links.length === 0) {
+                response.removeHeader('Link');
+            } else {
+                response.setHeader('Link', links);
+            }
+        }
+
+        for (const name of ['xeo', 'ogUrl', 'jsonLds', 'mdAlternateUrl'] as const) {
+            delete request[name];
+            delete response.locals[name];
+        }
+    }
+
     async use(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
         await Dcore.scope(async () => {
             await this.process(request, response, next);
         });
+    }
+
+    protected formatMdAlternateLink(mdAlternateUrl: string): string {
+        return `<${mdAlternateUrl}>; rel="alternate"; type="text/markdown"`;
     }
 
     protected getHandlerMap(): Record<string, string> {
@@ -125,7 +173,7 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
      * One request (`PsrSsrRoutingMiddleware::process()`). The language is read before the route is resolved
      * (`YiiSsrRoutingMiddleware::prepareRequest()`), and the one of the resolved Content or Tag is set before the
      * SEO data are built (`prepareDispatch()`). The `Link` header of the markdown version is written before the
-     * handler answers; it is taken back when the handler throws, as the PHP adds it to an answer only.
+     * handler answers; `CmsExceptionFilter` takes it back when an error is answered (`resetDispatch()`).
      */
     protected async process(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
         if (this.localeEnabled === true) {
@@ -148,25 +196,12 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
             }
 
             const mdAlternateUrl = await this.prepareDispatch(request, response, slugId, uri, path);
-            const link = response.getHeader('Link');
 
             if (mdAlternateUrl !== null) {
-                response.append('Link', `<${mdAlternateUrl}>; rel="alternate"; type="text/markdown"`);
+                response.append('Link', this.formatMdAlternateLink(mdAlternateUrl));
             }
 
-            try {
-                await this.handlerDispatcher.dispatch(descriptor, data, request, response, next);
-            } catch (error: unknown) {
-                if (mdAlternateUrl !== null && response.headersSent === false) {
-                    if (link === undefined) {
-                        response.removeHeader('Link');
-                    } else {
-                        response.setHeader('Link', link);
-                    }
-                }
-
-                throw error;
-            }
+            await this.handlerDispatcher.dispatch(descriptor, data, request, response, next);
         }
     }
 }

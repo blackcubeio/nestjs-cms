@@ -61,6 +61,8 @@ export class HandlerDispatcher {
      * Call the handler of a descriptor and write its answer.
      *
      * @param data what the handler is given, written on the request for the `@Cms*()` parameters
+     * @param statusCode the status of an error page: it is set before the handler is called and replaces the one of
+     *   `@HttpCode()`
      * @throws Error when the mode of the descriptor is not `method`, or when its class is not a known handler
      */
     async dispatch(
@@ -69,6 +71,7 @@ export class HandlerDispatcher {
         request: ISsrRequest,
         response: Response,
         next: NextFunction,
+        statusCode: number | null = null,
     ): Promise<void> {
         const mode = descriptor.getMode();
 
@@ -88,10 +91,14 @@ export class HandlerDispatcher {
 
         request.handlerData = data;
 
+        if (statusCode !== null) {
+            response.status(statusCode);
+        }
+
         const result = await handlerCall(request, response, next);
 
         if (this.isResponseHandled(instance, method) === false && response.headersSent === false) {
-            await this.reply(instance[method], result, response);
+            await this.reply(instance[method], result, response, statusCode);
         }
     }
 
@@ -142,12 +149,17 @@ export class HandlerDispatcher {
     }
 
     /**
-     * Write the answer of a handler: the status of `@HttpCode()`, the headers of `@Header()`, then the view of
-     * `@Render()` with the returned value, or the returned value.
+     * Write the answer of a handler: the given status or the one of `@HttpCode()`, the headers of `@Header()`, then
+     * the view of `@Render()` with the returned value, or the returned value.
      */
-    protected async reply(callback: (...values: unknown[]) => unknown, result: unknown, response: Response): Promise<void> {
+    protected async reply(
+        callback: (...values: unknown[]) => unknown,
+        result: unknown,
+        response: Response,
+        givenStatusCode: number | null,
+    ): Promise<void> {
         const httpAdapter = this.httpAdapterHost.httpAdapter;
-        const statusCode = Reflect.getMetadata(HTTP_CODE_METADATA, callback) as number | undefined;
+        const statusCode = givenStatusCode ?? Reflect.getMetadata(HTTP_CODE_METADATA, callback) as number | undefined;
         const headers = (Reflect.getMetadata(HEADERS_METADATA, callback) ?? []) as IResponseHeader[];
         const view = Reflect.getMetadata(RENDER_METADATA, callback) as string | undefined;
 

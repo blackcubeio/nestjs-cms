@@ -8,7 +8,7 @@ import { writeFile } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
-import { Module } from '@nestjs/common';
+import { type LoggerService, Module, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { NextFunction, Response } from 'express';
@@ -49,10 +49,15 @@ class SiteModule {
  * language of a request is the header `X-Test-Locale`, written on the request before the routing — the measure of
  * the PHP writes the attribute `locale` the same way. A view is a `.tpl` file of `viewsPath`.
  */
-export async function createSiteApplication(options: ISsrModuleOptions, viewsPath: string): Promise<NestExpressApplication> {
+export async function createSiteApplication(
+    options: ISsrModuleOptions,
+    viewsPath: string,
+    siteModule: Type = SiteModule,
+    logger: LoggerService | false = false,
+): Promise<NestExpressApplication> {
     const application = await NestFactory.create<NestExpressApplication>(
-        { module: SiteModule, imports: [SsrModule.forRoot(options)] },
-        { logger: false },
+        { module: siteModule, imports: [SsrModule.forRoot(options)] },
+        { logger },
     );
 
     await writeFile(join(viewsPath, 'page.tpl'), '');

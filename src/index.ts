@@ -14,6 +14,7 @@ export {
 } from './decorators/cms.decorators';
 export { RoutingHandler } from './decorators/routing-handler.decorator';
 export { CmsParameterType } from './enums/cms-parameter.enums';
+export { CmsExceptionFilter } from './filters/cms-exception.filter';
 export { AbstractTextHandler } from './handlers/abstract-text.handler';
 export { LlmFullHandler } from './handlers/llm-full.handler';
 export { LlmHandler } from './handlers/llm.handler';
