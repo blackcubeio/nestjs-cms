@@ -16,6 +16,9 @@ import type { Request } from 'express';
  * without being given them by its handler.
  */
 export interface ISsrRequest extends Request {
+    /** The error whose page is being built, for the time it is. */
+    errorPageException?: unknown;
+
     /** What the handler of the request is given: the values the `@Cms*()` parameters read. */
     handlerData?: IHandlerData;
 
