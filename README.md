@@ -151,8 +151,6 @@ export class ErrorHandler {
 - The element is given by a parameter decorator; the PHP reads the type of the parameter.
 - The language is kept in a cookie; the PHP keeps it in its session.
 - The handlers are found among the providers when the application starts; the PHP scans files and caches the result.
-- `Accept-Language`: the language is the one of the first range ICU has a locale for. The PHP also brings a language
-  ICU has no locale for to a close one (`ht` to `fr`, `la` to `it`); such a range matches nothing here.
 
 ## Scripts
 
