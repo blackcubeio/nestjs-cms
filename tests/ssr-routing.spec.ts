@@ -18,13 +18,14 @@ import { SiteHandler } from './support/site-handlers';
 
 /**
  * The routings of the measure, as options of the module. The fifth one of the measure — Xeo without a JSON-LD
- * builder — does not exist here: the module always gives the builder of dcore.
+ * builder — does not exist here: the module always gives the builder of dcore. The measure is the one of
+ * `PsrSsrRoutingMiddleware`, which leaves the language of a request to the application: `locale` is off.
  */
 const MEASURED_OPTIONS: Record<string, ISsrModuleOptions> = {
-    full: { excludedPrefixes: ['admin/'], xeo: true, mdAlternate: true },
-    bare: {},
-    xeoOnly: { xeo: true, jsonLdTransformer: countGraph },
-    mdOnly: { mdAlternate: true },
+    full: { excludedPrefixes: ['admin/'], xeo: true, mdAlternate: true, locale: false },
+    bare: { locale: false },
+    xeoOnly: { xeo: true, jsonLdTransformer: countGraph, locale: false },
+    mdOnly: { mdAlternate: true, locale: false },
 };
 
 const MEASURED_HEADERS = ['Content-Type', 'Link', 'Location', 'Vary'];
