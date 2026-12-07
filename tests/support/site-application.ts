@@ -27,7 +27,7 @@ export interface IGivenResponse {
     body: string;
 }
 
-const READ_HEADERS = ['Content-Type', 'Link', 'Location', 'Vary', 'X-Handler', 'X-Scope'];
+const READ_HEADERS = ['Content-Type', 'Link', 'Location', 'Set-Cookie', 'Vary', 'X-Handler', 'X-Locale', 'X-Scope'];
 
 @Module({
     controllers: [

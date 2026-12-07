@@ -13,7 +13,7 @@ import {
     RobotsService,
     SitemapService,
 } from '@blackcube/dcore';
-import { type IHandlerClass, SpecialText, SsrRouteProvider } from '@blackcube/ssr';
+import { type IHandlerClass, Locale, SpecialText, SsrRouteProvider } from '@blackcube/ssr';
 import { type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
 import { DiscoveryModule } from '@nestjs/core';
 import { LlmFullHandler } from './handlers/llm-full.handler';
@@ -25,6 +25,7 @@ import { SitemapHandler } from './handlers/sitemap.handler';
 import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
 import { HandlerDispatcher } from './services/handler-dispatcher';
 import { HandlerExplorer } from './services/handler-explorer';
+import { LocaleManager } from './services/locale-manager';
 import { SsrRoutingMiddleware } from './ssr-routing.middleware';
 import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-definition';
 
@@ -46,6 +47,7 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
         HandlerExplorer,
         LlmFullHandler,
         LlmHandler,
+        LocaleManager,
         MdHandler,
         RedirectHandler,
         RobotsHandler,
@@ -53,6 +55,10 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
         {
             provide: JsonLdBuilder,
             useFactory: (): JsonLdBuilder => new JsonLdBuilder(),
+        },
+        {
+            provide: Locale,
+            useFactory: (): Locale => new Locale(),
         },
         {
             provide: SpecialText,
@@ -96,6 +102,8 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
     exports: [
         HandlerDescriptorFactory,
         HandlerDispatcher,
+        Locale,
+        LocaleManager,
         SsrRouteProvider,
     ],
 })

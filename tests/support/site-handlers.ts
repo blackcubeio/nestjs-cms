@@ -136,14 +136,19 @@ export class SiteHandler {
 
 /**
  * The rest of the application: it answers what the next handler of the measure answers, and says whether it runs in
- * a scope of dcore.
+ * a scope of dcore and the language of the request when it has one.
  */
 @Controller()
 export class NextController {
     @All('{*path}')
-    next(@Res() response: Response): void {
+    next(@Req() request: ISsrRequest, @Res() response: Response): void {
         response.status(404);
         response.setHeader('X-Scope', Dcore.memory() === null ? 'none' : 'open');
+
+        if (request.locale !== undefined) {
+            response.setHeader('X-Locale', request.locale);
+        }
+
         response.end('next');
     }
 }

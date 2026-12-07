@@ -5,7 +5,7 @@
  */
 
 import { Dcore, HandlerDescriptorFactory, JsonLdBuilder } from '@blackcube/dcore';
-import { AbstractSsrRouting, type IRequestUri } from '@blackcube/ssr';
+import { AbstractSsrRouting, type IRequestUri, Locale } from '@blackcube/ssr';
 import { Inject, Injectable, type NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Response } from 'express';
 import { LlmFullHandler } from './handlers/llm-full.handler';
@@ -19,27 +19,38 @@ import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
 import type { ISsrRequest } from './interfaces/ssr-request.interfaces';
 import { HandlerDispatcher } from './services/handler-dispatcher';
 import { HandlerExplorer } from './services/handler-explorer';
+import { LocaleManager } from './services/locale-manager';
 import { SSR_MODULE_OPTIONS } from './ssr.module-definition';
 
 /**
- * The routing middleware of a NestJS application (`Blackcube\Ssr\PsrSsrRoutingMiddleware`): it finds the handler of
- * a request — a special route, a redirect or an element of the CMS — writes the SEO data of the page on the request
- * and calls the handler. A request no handler answers goes on to the rest of the application.
+ * The routing middleware of a NestJS application (`Blackcube\Ssr\PsrSsrRoutingMiddleware`,
+ * `YiiSsrRoutingMiddleware`): it finds the handler of a request — a special route, a redirect or an element of the
+ * CMS — writes the SEO data of the page on the request and calls the handler. A request no handler answers goes on
+ * to the rest of the application.
+ *
+ * The language of the request is its `locale`: the kept one or the one of the browser before the route is resolved,
+ * then the one of the resolved Content or Tag, kept for the next requests (`LocaleManager`). It is absent when no
+ * language is set.
  *
  * The whole request runs in a scope of dcore (`Dcore.scope()`): what dcore reads once for a request is kept until
  * the request ends, the rest of the application included, and is not shared with another request.
  */
 @Injectable()
 export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMiddleware {
+    protected readonly localeEnabled: boolean;
+
     constructor(
         handlerDescriptorFactory: HandlerDescriptorFactory,
         jsonLdBuilder: JsonLdBuilder,
         @Inject(SSR_MODULE_OPTIONS) options: ISsrModuleOptions,
         protected readonly handlerDispatcher: HandlerDispatcher,
         handlerExplorer: HandlerExplorer,
+        protected readonly locale: Locale,
+        protected readonly localeManager: LocaleManager,
     ) {
         super(handlerDescriptorFactory, jsonLdBuilder);
 
+        this.localeEnabled = options.locale !== false;
         this.excludedPrefixes = options.excludedPrefixes ?? [];
         this.xeoEnabled = options.xeo === true;
         this.jsonLdTransformer = options.jsonLdTransformer ?? null;
@@ -111,10 +122,16 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
     }
 
     /**
-     * One request (`PsrSsrRoutingMiddleware::process()`). The `Link` header of the markdown version is written
-     * before the handler answers; it is taken back when the handler throws, as the PHP adds it to an answer only.
+     * One request (`PsrSsrRoutingMiddleware::process()`). The language is read before the route is resolved
+     * (`YiiSsrRoutingMiddleware::prepareRequest()`), and the one of the resolved Content or Tag is set before the
+     * SEO data are built (`prepareDispatch()`). The `Link` header of the markdown version is written before the
+     * handler answers; it is taken back when the handler throws, as the PHP adds it to an answer only.
      */
     protected async process(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
+        if (this.localeEnabled === true) {
+            await this.localeManager.applyLocale(request);
+        }
+
         const uri = RequestUri.from(request);
         const path = uri.path.replace(/^\/+/, '');
         const descriptor = await this.findHandler(uri.host, path);
@@ -124,6 +141,12 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
         } else {
             const data = await descriptor.getData();
             const slugId = this.extractSlugId(data);
+            const languageId = this.locale.extractLanguageId(data);
+
+            if (this.localeEnabled === true && languageId !== null) {
+                await this.localeManager.set(request, response, languageId);
+            }
+
             const mdAlternateUrl = await this.prepareDispatch(request, response, slugId, uri, path);
             const link = response.getHeader('Link');
 
