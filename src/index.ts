@@ -24,7 +24,6 @@ export { RobotsHandler } from './handlers/robots.handler';
 export { SitemapHandler } from './handlers/sitemap.handler';
 export { AcceptLanguage } from './helpers/accept-language';
 export { RequestUri } from './helpers/request-uri';
-export { type IAcceptedLanguage } from './interfaces/accept-language.interfaces';
 export { type IHandlerCall, type IResponseHeader } from './interfaces/handler-dispatcher.interfaces';
 export {
     type ICmsParameter,

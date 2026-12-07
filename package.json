@@ -20,7 +20,7 @@
     ],
     "dependencies": {
         "@blackcube/dcore": "^1.0.0-beta01",
-        "@blackcube/php-js-toolkit": "^1.0.0-beta13",
+        "@blackcube/php-js-toolkit": "^1.0.0-beta14",
         "@blackcube/ssr": "^1.0.0-beta01"
     },
     "devDependencies": {
