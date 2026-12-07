@@ -1,0 +1,149 @@
+/**
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+import { Dcore, HandlerDescriptorFactory, JsonLdBuilder } from '@blackcube/dcore';
+import { AbstractSsrRouting, type IRequestUri } from '@blackcube/ssr';
+import { Inject, Injectable, type NestMiddleware } from '@nestjs/common';
+import type { NextFunction, Response } from 'express';
+import { LlmFullHandler } from './handlers/llm-full.handler';
+import { LlmHandler } from './handlers/llm.handler';
+import { MdHandler } from './handlers/md.handler';
+import { RedirectHandler } from './handlers/redirect.handler';
+import { RobotsHandler } from './handlers/robots.handler';
+import { SitemapHandler } from './handlers/sitemap.handler';
+import { RequestUri } from './helpers/request-uri';
+import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
+import type { ISsrRequest } from './interfaces/ssr-request.interfaces';
+import { HandlerDispatcher } from './services/handler-dispatcher';
+import { HandlerExplorer } from './services/handler-explorer';
+import { SSR_MODULE_OPTIONS } from './ssr.module-definition';
+
+/**
+ * The routing middleware of a NestJS application (`Blackcube\Ssr\PsrSsrRoutingMiddleware`): it finds the handler of
+ * a request — a special route, a redirect or an element of the CMS — writes the SEO data of the page on the request
+ * and calls the handler. A request no handler answers goes on to the rest of the application.
+ *
+ * The whole request runs in a scope of dcore (`Dcore.scope()`): what dcore reads once for a request is kept until
+ * the request ends, the rest of the application included, and is not shared with another request.
+ */
+@Injectable()
+export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMiddleware {
+    constructor(
+        handlerDescriptorFactory: HandlerDescriptorFactory,
+        jsonLdBuilder: JsonLdBuilder,
+        @Inject(SSR_MODULE_OPTIONS) options: ISsrModuleOptions,
+        protected readonly handlerDispatcher: HandlerDispatcher,
+        handlerExplorer: HandlerExplorer,
+    ) {
+        super(handlerDescriptorFactory, jsonLdBuilder);
+
+        this.excludedPrefixes = options.excludedPrefixes ?? [];
+        this.xeoEnabled = options.xeo === true;
+        this.jsonLdTransformer = options.jsonLdTransformer ?? null;
+        this.mdAlternateEnabled = options.mdAlternate === true;
+        this.specialPaths = { ...this.specialPaths, ...options.specialPaths };
+
+        for (const handlerClass of [SitemapHandler, RobotsHandler, LlmHandler, LlmFullHandler, MdHandler, RedirectHandler]) {
+            handlerExplorer.register(handlerClass);
+        }
+    }
+
+    async use(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
+        await Dcore.scope(async () => {
+            await this.process(request, response, next);
+        });
+    }
+
+    protected getHandlerMap(): Record<string, string> {
+        return {
+            'sitemap': SitemapHandler.name,
+            'robots': RobotsHandler.name,
+            'llms': LlmHandler.name,
+            'llms-full': LlmFullHandler.name,
+            'md': MdHandler.name,
+            'redirect': RedirectHandler.name,
+        };
+    }
+
+    /**
+     * Write the SEO data of a resolved page on the request, under the names of the PHP, and in the `locals` of the
+     * response for the views: `xeo` and `ogUrl` when the page has a Xeo, `jsonLds` when there are some,
+     * `mdAlternateUrl` when the page has a markdown version.
+     *
+     * @param path the path of the request without its leading slash
+     * @returns the URL of the markdown version of the page, `null` when it has none
+     */
+    protected async prepareDispatch(
+        request: ISsrRequest,
+        response: Response,
+        slugId: number | null,
+        uri: IRequestUri,
+        path: string,
+    ): Promise<string | null> {
+        let mdAlternateUrl: string | null = null;
+
+        if (slugId !== null) {
+            const xeoData = await this.buildXeoData(slugId, uri.scheme, uri.host, path, RequestUri.toUrl(request));
+
+            if (xeoData.xeo !== null && xeoData.ogUrl !== null) {
+                request.xeo = xeoData.xeo;
+                request.ogUrl = xeoData.ogUrl;
+                response.locals.xeo = xeoData.xeo;
+                response.locals.ogUrl = xeoData.ogUrl;
+            }
+
+            if (xeoData.jsonLds.length > 0) {
+                request.jsonLds = xeoData.jsonLds;
+                response.locals.jsonLds = xeoData.jsonLds;
+            }
+
+            if (xeoData.mdAlternateUrl !== null) {
+                request.mdAlternateUrl = xeoData.mdAlternateUrl;
+                response.locals.mdAlternateUrl = xeoData.mdAlternateUrl;
+                mdAlternateUrl = xeoData.mdAlternateUrl;
+            }
+        }
+
+        return mdAlternateUrl;
+    }
+
+    /**
+     * One request (`PsrSsrRoutingMiddleware::process()`). The `Link` header of the markdown version is written
+     * before the handler answers; it is taken back when the handler throws, as the PHP adds it to an answer only.
+     */
+    protected async process(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
+        const uri = RequestUri.from(request);
+        const path = uri.path.replace(/^\/+/, '');
+        const descriptor = await this.findHandler(uri.host, path);
+
+        if (descriptor === null) {
+            next();
+        } else {
+            const data = await descriptor.getData();
+            const slugId = this.extractSlugId(data);
+            const mdAlternateUrl = await this.prepareDispatch(request, response, slugId, uri, path);
+            const link = response.getHeader('Link');
+
+            if (mdAlternateUrl !== null) {
+                response.append('Link', `<${mdAlternateUrl}>; rel="alternate"; type="text/markdown"`);
+            }
+
+            try {
+                await this.handlerDispatcher.dispatch(descriptor, data, request, response, next);
+            } catch (error: unknown) {
+                if (mdAlternateUrl !== null && response.headersSent === false) {
+                    if (link === undefined) {
+                        response.removeHeader('Link');
+                    } else {
+                        response.setHeader('Link', link);
+                    }
+                }
+
+                throw error;
+            }
+        }
+    }
+}
