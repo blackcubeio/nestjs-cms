@@ -4,12 +4,28 @@
  * @link https://www.blackcube.io
  */
 
-import { HandlerDescriptorFactory } from '@blackcube/dcore';
-import { type IHandlerClass, SsrRouteProvider } from '@blackcube/ssr';
-import { Module } from '@nestjs/common';
+import {
+    ElasticMdService,
+    HandlerDescriptorFactory,
+    JsonLdBuilder,
+    LlmsService,
+    MdService,
+    RobotsService,
+    SitemapService,
+} from '@blackcube/dcore';
+import { type IHandlerClass, SpecialText, SsrRouteProvider } from '@blackcube/ssr';
+import { type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
 import { DiscoveryModule } from '@nestjs/core';
+import { LlmFullHandler } from './handlers/llm-full.handler';
+import { LlmHandler } from './handlers/llm.handler';
+import { MdHandler } from './handlers/md.handler';
+import { RedirectHandler } from './handlers/redirect.handler';
+import { RobotsHandler } from './handlers/robots.handler';
+import { SitemapHandler } from './handlers/sitemap.handler';
 import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
+import { HandlerDispatcher } from './services/handler-dispatcher';
 import { HandlerExplorer } from './services/handler-explorer';
+import { SsrRoutingMiddleware } from './ssr-routing.middleware';
 import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-definition';
 
 /**
@@ -18,13 +34,39 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
  *
  * The registry of `@blackcube/ssr` holds the handlers decorated with `@RoutingHandler()` that are providers of the
  * application, under those of the configuration. `HandlerDescriptorFactory` of `@blackcube/dcore` reads it.
+ *
+ * The routing middleware is mounted on the root of the application: it sees every request, with its URL whole.
  */
 @Module({
     imports: [
         DiscoveryModule,
     ],
     providers: [
+        HandlerDispatcher,
         HandlerExplorer,
+        LlmFullHandler,
+        LlmHandler,
+        MdHandler,
+        RedirectHandler,
+        RobotsHandler,
+        SitemapHandler,
+        {
+            provide: JsonLdBuilder,
+            useFactory: (): JsonLdBuilder => new JsonLdBuilder(),
+        },
+        {
+            provide: SpecialText,
+            useFactory: (): SpecialText => {
+                const elasticMdService = new ElasticMdService();
+
+                return new SpecialText(
+                    new RobotsService(),
+                    new SitemapService(),
+                    new LlmsService(elasticMdService),
+                    new MdService(elasticMdService),
+                );
+            },
+        },
         {
             provide: SsrRouteProvider,
             useFactory: (options: ISsrModuleOptions, handlerExplorer: HandlerExplorer): SsrRouteProvider => {
@@ -53,8 +95,12 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
     ],
     exports: [
         HandlerDescriptorFactory,
+        HandlerDispatcher,
         SsrRouteProvider,
     ],
 })
-export class SsrModule extends ConfigurableModuleClass {
+export class SsrModule extends ConfigurableModuleClass implements NestModule {
+    configure(consumer: MiddlewareConsumer): void {
+        consumer.apply(SsrRoutingMiddleware).forRoutes('/');
+    }
 }

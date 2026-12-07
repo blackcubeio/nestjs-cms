@@ -1,0 +1,2684 @@
+{
+    "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAFElEQVQImWM8ISfHAANMDEgAhQMAJtoBCrFI7Y0AAAAASUVORK5CYII=",
+    "files": [
+        "@blfs/seo/hero.png",
+        "@blfs/seo/logo.png",
+        "@blfs/seo/author.png",
+        "@blfs/seo/photo.png"
+    ],
+    "dcore": "1.1.1-1-g91ee5bc",
+    "ssr": "1.1.1-1-g96f21ed",
+    "php": "8.2.34",
+    "languages": [
+        "fr"
+    ],
+    "acceptLanguage": [
+        [
+            "",
+            ""
+        ],
+        [
+            "fr-FR,fr;q=0.9,en;q=0.8",
+            "fr"
+        ],
+        [
+            "en-US",
+            "en"
+        ],
+        [
+            "*",
+            "fr"
+        ],
+        [
+            "fr",
+            "fr"
+        ],
+        [
+            "FR",
+            "fr"
+        ],
+        [
+            "en-GB;q=0.5, fr;q=0.9",
+            "fr"
+        ],
+        [
+            "de-DE-1996",
+            "de"
+        ],
+        [
+            "zh-Hans-CN",
+            "zh"
+        ],
+        [
+            "x",
+            "fr"
+        ],
+        [
+            "en_US",
+            "en"
+        ],
+        [
+            " fr ",
+            "fr"
+        ],
+        [
+            "fr;q=0",
+            "fr"
+        ],
+        [
+            "es-419",
+            "es"
+        ],
+        [
+            "pt-BR,pt;q=0.9",
+            "pt"
+        ],
+        [
+            ",",
+            "fr"
+        ],
+        [
+            "tlh",
+            "en"
+        ],
+        [
+            "i-klingon",
+            "en"
+        ],
+        [
+            "fr-FR;q=0.2,en;q=0.2",
+            "fr"
+        ]
+    ],
+    "requestUrls": {
+        "home": "https://www.site.test/",
+        "about": "https://www.site.test/a-propos",
+        "aboutEn": "http://www.site.test:8080/about?x=1",
+        "contact": "http://www.example.com/contact",
+        "inactive": "https://www.site.test/inactive",
+        "noSitemap": "https://www.site.test/no-sitemap",
+        "sitemapOff": "https://www.site.test/sitemap-off",
+        "slugOff": "https://www.site.test/slug-off",
+        "plain": "https://www.site.test/plain",
+        "news": "https://www.site.test/tags/news",
+        "bare": "https://www.site.test/bare"
+    },
+    "injection": {
+        "home": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "noindex"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"noindex\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "description",
+                    [
+                        [
+                            "name",
+                            "description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta name=\"description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "og:description",
+                    [
+                        [
+                            "property",
+                            "og:description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta property=\"og:description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "keywords",
+                    [
+                        [
+                            "name",
+                            "keywords"
+                        ],
+                        [
+                            "content",
+                            "cms,php"
+                        ]
+                    ],
+                    "<meta name=\"keywords\" content=\"cms,php\">"
+                ],
+                [
+                    "og:image",
+                    [
+                        [
+                            "property",
+                            "og:image"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/cache/seo/hero-c000ed.png"
+                        ]
+                    ],
+                    "<meta property=\"og:image\" content=\"https://www.site.test/cache/seo/hero-c000ed.png\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "website"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"website\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "twitter:card",
+                    [
+                        [
+                            "name",
+                            "twitter:card"
+                        ],
+                        [
+                            "content",
+                            "summary_large_image"
+                        ]
+                    ],
+                    "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+                ]
+            ],
+            "links": [
+                [
+                    "canonical",
+                    [
+                        [
+                            "rel",
+                            "canonical"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<link rel=\"canonical\" href=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "Accueil <b>SEO</b>",
+                "htmlLang": "fr"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"Article\",\"name\":\"Le titre du héros\",\"headline\":\"Le surtitre\",\"description\":\"La description du héros\",\"image\":\"https://www.site.test/cache/seo/photo-bbff03.png\",\"inLanguage\":\"fr\",\"author\":{\"@type\":\"Person\",\"name\":\"Ada Lovelace\",\"jobTitle\":\"Mathématicienne\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Analytical Engines\"},\"knowsAbout\":[\"Calcul\",\"Programmes\"],\"url\":\"https://example.org/ada\",\"image\":\"https://www.site.test/cache/seo/author-fe6671.png\",\"sameAs\":[\"https://a.example/ada\",\"https://b.example/ada\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"article\",\"h1\",\"h2\"]},\"keywords\":[\"cms\",\"php\"],\"isAccessibleForFree\":true},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Première question ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Première réponse.\"}},{\"@type\":\"Question\",\"name\":\"Sans réponse\"}]},{\"@type\":\"ImageObject\",\"name\":\"Une image\",\"caption\":\"Sa légende\",\"contentUrl\":\"https://www.site.test/cache/seo/photo-af0ada.png\"},{\"@type\":\"ImageObject\"},{\"@type\":\"VideoObject\",\"name\":\"Une vidéo\",\"description\":\"Sa description\",\"contentUrl\":\"https://example.org/video.mp4\"},{\"@type\":\"VideoObject\"}]}"
+                ]
+            ]
+        },
+        "about": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "nofollow"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"nofollow\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "À propos"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"À propos\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "À propos"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"À propos\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "article"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"article\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/a-propos.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/a-propos\" hreflang=\"fr\">"
+                ],
+                [
+                    "hreflang-en",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/about"
+                        ],
+                        [
+                            "hreflang",
+                            "en"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/about\" hreflang=\"en\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "À propos",
+                "htmlLang": "fr"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"À propos\",\"headline\":\"À propos\",\"inLanguage\":\"fr\",\"isAccessibleForFree\":false}]}"
+                ]
+            ]
+        },
+        "aboutEn": {
+            "meta": [
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "0"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"0\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "0"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"0\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "http://www.site.test/about"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"http://www.site.test/about\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "http://www.site.test/about.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"http://www.site.test/about.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-en",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/about"
+                        ],
+                        [
+                            "hreflang",
+                            "en"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/about\" hreflang=\"en\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/a-propos\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "0",
+                "htmlLang": "en"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"inLanguage\":\"en\",\"author\":[{\"@type\":\"Person\",\"name\":\"Ada Lovelace\",\"jobTitle\":\"Mathématicienne\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Analytical Engines\"},\"knowsAbout\":[\"Calcul\",\"Programmes\"],\"url\":\"https://example.org/ada\",\"image\":\"https://www.site.test/cache/seo/author-fe6671.png\",\"sameAs\":[\"https://a.example/ada\",\"https://b.example/ada\"]},{\"@type\":\"Person\",\"name\":\"Grace\"}],\"isAccessibleForFree\":true},{\"@type\":\"FAQPage\",\"mainEntity\":[]}]}"
+                ]
+            ]
+        },
+        "contact": {
+            "meta": [
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "Contact us"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"Contact us\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "Contact us"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"Contact us\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "http://www.example.com/contact"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"http://www.example.com/contact\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "http://www.example.com/contact.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"http://www.example.com/contact.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-en",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.example.com/contact"
+                        ],
+                        [
+                            "hreflang",
+                            "en"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.example.com/contact\" hreflang=\"en\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "Contact us",
+                "htmlLang": "en"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"url\":\"https://www.example.com\"},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.example.com\",\"alternateName\":\"Example\",\"description\":\"An example site\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"Contact us\",\"headline\":\"Contact us\",\"inLanguage\":\"en\",\"isAccessibleForFree\":true}]}"
+                ]
+            ]
+        },
+        "inactive": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/inactive"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/inactive\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/inactive.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/inactive.md\" type=\"text/markdown\">"
+                ]
+            ],
+            "layout": {},
+            "scripts": []
+        },
+        "noSitemap": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/no-sitemap"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/no-sitemap\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/no-sitemap.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/no-sitemap.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/no-sitemap"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/no-sitemap\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "htmlLang": "fr"
+            },
+            "scripts": []
+        },
+        "sitemapOff": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/sitemap-off"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/sitemap-off\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/sitemap-off.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/sitemap-off.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/sitemap-off"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/sitemap-off\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "htmlLang": "fr"
+            },
+            "scripts": []
+        },
+        "slugOff": {
+            "meta": [],
+            "links": [],
+            "layout": {},
+            "scripts": []
+        },
+        "plain": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/plain"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/plain\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/plain.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/plain.md\" type=\"text/markdown\">"
+                ]
+            ],
+            "layout": {},
+            "scripts": []
+        },
+        "news": {
+            "meta": [
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "  "
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"  \">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "  "
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"  \">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/tags/news"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/tags/news\">"
+                ],
+                [
+                    "twitter:card",
+                    [
+                        [
+                            "name",
+                            "twitter:card"
+                        ],
+                        [
+                            "content",
+                            "summary"
+                        ]
+                    ],
+                    "<meta name=\"twitter:card\" content=\"summary\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/tags/news.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/tags/news.md\" type=\"text/markdown\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "  "
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"\",\"headline\":\"\",\"inLanguage\":\"fr-FR\",\"isAccessibleForFree\":true}]}"
+                ]
+            ]
+        },
+        "bare": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/bare"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/bare\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/bare.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/bare.md\" type=\"text/markdown\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/bare"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/bare\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "htmlLang": "fr"
+            },
+            "scripts": []
+        },
+        "homeNoMdAlternate": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "noindex"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"noindex\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "description",
+                    [
+                        [
+                            "name",
+                            "description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta name=\"description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "og:description",
+                    [
+                        [
+                            "property",
+                            "og:description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta property=\"og:description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "keywords",
+                    [
+                        [
+                            "name",
+                            "keywords"
+                        ],
+                        [
+                            "content",
+                            "cms,php"
+                        ]
+                    ],
+                    "<meta name=\"keywords\" content=\"cms,php\">"
+                ],
+                [
+                    "og:image",
+                    [
+                        [
+                            "property",
+                            "og:image"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/cache/seo/hero-c000ed.png"
+                        ]
+                    ],
+                    "<meta property=\"og:image\" content=\"https://www.site.test/cache/seo/hero-c000ed.png\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "website"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"website\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "twitter:card",
+                    [
+                        [
+                            "name",
+                            "twitter:card"
+                        ],
+                        [
+                            "content",
+                            "summary_large_image"
+                        ]
+                    ],
+                    "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+                ]
+            ],
+            "links": [
+                [
+                    "canonical",
+                    [
+                        [
+                            "rel",
+                            "canonical"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<link rel=\"canonical\" href=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "Accueil <b>SEO</b>",
+                "htmlLang": "fr"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"Article\",\"name\":\"Le titre du héros\",\"headline\":\"Le surtitre\",\"description\":\"La description du héros\",\"image\":\"https://www.site.test/cache/seo/photo-bbff03.png\",\"inLanguage\":\"fr\",\"author\":{\"@type\":\"Person\",\"name\":\"Ada Lovelace\",\"jobTitle\":\"Mathématicienne\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Analytical Engines\"},\"knowsAbout\":[\"Calcul\",\"Programmes\"],\"url\":\"https://example.org/ada\",\"image\":\"https://www.site.test/cache/seo/author-fe6671.png\",\"sameAs\":[\"https://a.example/ada\",\"https://b.example/ada\"]},\"speakable\":{\"@type\":\"SpeakableSpecification\",\"cssSelector\":[\"article\",\"h1\",\"h2\"]},\"keywords\":[\"cms\",\"php\"],\"isAccessibleForFree\":true},{\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Première question ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Première réponse.\"}},{\"@type\":\"Question\",\"name\":\"Sans réponse\"}]},{\"@type\":\"ImageObject\",\"name\":\"Une image\",\"caption\":\"Sa légende\",\"contentUrl\":\"https://www.site.test/cache/seo/photo-af0ada.png\"},{\"@type\":\"ImageObject\"},{\"@type\":\"VideoObject\",\"name\":\"Une vidéo\",\"description\":\"Sa description\",\"contentUrl\":\"https://example.org/video.mp4\"},{\"@type\":\"VideoObject\"}]}"
+                ]
+            ]
+        },
+        "aboutNoMdAlternate": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "nofollow"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"nofollow\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "À propos"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"À propos\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "À propos"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"À propos\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "article"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"article\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ]
+            ],
+            "links": [
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/a-propos\" hreflang=\"fr\">"
+                ],
+                [
+                    "hreflang-en",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/about"
+                        ],
+                        [
+                            "hreflang",
+                            "en"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/about\" hreflang=\"en\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "À propos",
+                "htmlLang": "fr"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Corporation\",\"name\":\"Blackcube\",\"url\":\"https://www.site.test\",\"logo\":\"https://www.site.test/cache/seo/logo-8ace44.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressCountry\":\"FR\"},\"vatID\":\"FR00000000000\",\"sameAs\":[\"https://a.example\",\"https://b.example\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"customer service\",\"telephone\":\"+33 1 00 00 00 00\",\"email\":\"contact@example.org\"},\"foundingDate\":\"2010\",\"numberOfEmployees\":{\"@type\":\"QuantitativeValue\",\"value\":\"12\"}},{\"@type\":\"WebSite\",\"name\":\"Le site\",\"url\":\"https://www.site.test\",\"inLanguage\":\"fr-FR\",\"potentialAction\":{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https://example.org/search?q={search_term_string}\"},\"query-input\":\"required name=search_term_string\"}},{\"@type\":\"WebPage\",\"name\":\"À propos\",\"headline\":\"À propos\",\"inLanguage\":\"fr\",\"isAccessibleForFree\":false}]}"
+                ]
+            ]
+        },
+        "homeNoBuilder": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "noindex"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"noindex\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "description",
+                    [
+                        [
+                            "name",
+                            "description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta name=\"description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "og:description",
+                    [
+                        [
+                            "property",
+                            "og:description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta property=\"og:description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "keywords",
+                    [
+                        [
+                            "name",
+                            "keywords"
+                        ],
+                        [
+                            "content",
+                            "cms,php"
+                        ]
+                    ],
+                    "<meta name=\"keywords\" content=\"cms,php\">"
+                ],
+                [
+                    "og:image",
+                    [
+                        [
+                            "property",
+                            "og:image"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/cache/seo/hero-c000ed.png"
+                        ]
+                    ],
+                    "<meta property=\"og:image\" content=\"https://www.site.test/cache/seo/hero-c000ed.png\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "website"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"website\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "twitter:card",
+                    [
+                        [
+                            "name",
+                            "twitter:card"
+                        ],
+                        [
+                            "content",
+                            "summary_large_image"
+                        ]
+                    ],
+                    "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+                ]
+            ],
+            "links": [
+                [
+                    "canonical",
+                    [
+                        [
+                            "rel",
+                            "canonical"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<link rel=\"canonical\" href=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "Accueil <b>SEO</b>",
+                "htmlLang": "fr"
+            },
+            "scripts": []
+        },
+        "homeTransformed": {
+            "meta": [
+                [
+                    "robots",
+                    [
+                        [
+                            "name",
+                            "robots"
+                        ],
+                        [
+                            "content",
+                            "noindex"
+                        ]
+                    ],
+                    "<meta name=\"robots\" content=\"noindex\">"
+                ],
+                [
+                    "title",
+                    [
+                        [
+                            "name",
+                            "title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta name=\"title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "og:title",
+                    [
+                        [
+                            "property",
+                            "og:title"
+                        ],
+                        [
+                            "content",
+                            "Accueil <b>SEO</b>"
+                        ]
+                    ],
+                    "<meta property=\"og:title\" content=\"Accueil &lt;b&gt;SEO&lt;/b&gt;\">"
+                ],
+                [
+                    "description",
+                    [
+                        [
+                            "name",
+                            "description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta name=\"description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "og:description",
+                    [
+                        [
+                            "property",
+                            "og:description"
+                        ],
+                        [
+                            "content",
+                            "La description &amp; le reste"
+                        ]
+                    ],
+                    "<meta property=\"og:description\" content=\"La description &amp;amp; le reste\">"
+                ],
+                [
+                    "keywords",
+                    [
+                        [
+                            "name",
+                            "keywords"
+                        ],
+                        [
+                            "content",
+                            "cms,php"
+                        ]
+                    ],
+                    "<meta name=\"keywords\" content=\"cms,php\">"
+                ],
+                [
+                    "og:image",
+                    [
+                        [
+                            "property",
+                            "og:image"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/cache/seo/hero-c000ed.png"
+                        ]
+                    ],
+                    "<meta property=\"og:image\" content=\"https://www.site.test/cache/seo/hero-c000ed.png\">"
+                ],
+                [
+                    "og:type",
+                    [
+                        [
+                            "property",
+                            "og:type"
+                        ],
+                        [
+                            "content",
+                            "website"
+                        ]
+                    ],
+                    "<meta property=\"og:type\" content=\"website\">"
+                ],
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "twitter:card",
+                    [
+                        [
+                            "name",
+                            "twitter:card"
+                        ],
+                        [
+                            "content",
+                            "summary_large_image"
+                        ]
+                    ],
+                    "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+                ]
+            ],
+            "links": [
+                [
+                    "canonical",
+                    [
+                        [
+                            "rel",
+                            "canonical"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/a-propos"
+                        ]
+                    ],
+                    "<link rel=\"canonical\" href=\"https://www.site.test/a-propos\">"
+                ],
+                [
+                    "hreflang-fr",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/"
+                        ],
+                        [
+                            "hreflang",
+                            "fr"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/\" hreflang=\"fr\">"
+                ]
+            ],
+            "layout": {
+                "pageTitle": "Accueil <b>SEO</b>",
+                "htmlLang": "fr"
+            },
+            "scripts": [
+                [
+                    "jsonld-0",
+                    [
+                        [
+                            "type",
+                            "application/ld+json"
+                        ]
+                    ],
+                    "{\"@context\":\"https://schema.org\",\"count\":8}"
+                ]
+            ]
+        },
+        "missing": {
+            "meta": [],
+            "links": [],
+            "layout": {},
+            "scripts": []
+        },
+        "content": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "https://www.site.test/erreur/introuvable"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"https://www.site.test/erreur/introuvable\">"
+                ]
+            ],
+            "links": [
+                [
+                    "alternate-md",
+                    [
+                        [
+                            "rel",
+                            "alternate"
+                        ],
+                        [
+                            "href",
+                            "https://www.site.test/erreur/introuvable.md"
+                        ],
+                        [
+                            "type",
+                            "text/markdown"
+                        ]
+                    ],
+                    "<link rel=\"alternate\" href=\"https://www.site.test/erreur/introuvable.md\" type=\"text/markdown\">"
+                ]
+            ],
+            "layout": {
+                "htmlLang": "en"
+            },
+            "scripts": []
+        },
+        "tag": {
+            "meta": [
+                [
+                    "og:url",
+                    [
+                        [
+                            "property",
+                            "og:url"
+                        ],
+                        [
+                            "content",
+                            "http://www.site.test/"
+                        ]
+                    ],
+                    "<meta property=\"og:url\" content=\"http://www.site.test/\">"
+                ]
+            ],
+            "links": [],
+            "layout": {},
+            "scripts": []
+        }
+    },
+    "process": {
+        "full": {
+            "home": {
+                "url": "https://www.site.test/",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/\"]],\"canonicalLink\":\"https://www.site.test/a-propos\",\"title\":\"Accueil <b>SEO</b>\",\"description\":\"La description &amp; le reste\",\"image\":\"@blfs/seo/hero.png\",\"noIndex\":true,\"noFollow\":false,\"keywords\":\"cms\\n\\n php \\n0\\n\",\"jsonLds\":null,\"twitter\":\"summary_large_image\",\"og\":\"website\"},\"ogUrl\":\"https://www.site.test/a-propos\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Corporation\\\",\\\"name\\\":\\\"Blackcube\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"logo\\\":\\\"https://www.site.test/cache/seo/logo-8ace44.png\\\",\\\"email\\\":\\\"contact@example.org\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"addressLocality\\\":\\\"Paris\\\",\\\"addressCountry\\\":\\\"FR\\\"},\\\"vatID\\\":\\\"FR00000000000\\\",\\\"sameAs\\\":[\\\"https://a.example\\\",\\\"https://b.example\\\"],\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"email\\\":\\\"contact@example.org\\\"},\\\"foundingDate\\\":\\\"2010\\\",\\\"numberOfEmployees\\\":{\\\"@type\\\":\\\"QuantitativeValue\\\",\\\"value\\\":\\\"12\\\"}},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"Article\\\",\\\"name\\\":\\\"Le titre du héros\\\",\\\"headline\\\":\\\"Le surtitre\\\",\\\"description\\\":\\\"La description du héros\\\",\\\"image\\\":\\\"https://www.site.test/cache/seo/photo-bbff03.png\\\",\\\"inLanguage\\\":\\\"fr\\\",\\\"author\\\":{\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Ada Lovelace\\\",\\\"jobTitle\\\":\\\"Mathématicienne\\\",\\\"worksFor\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Analytical Engines\\\"},\\\"knowsAbout\\\":[\\\"Calcul\\\",\\\"Programmes\\\"],\\\"url\\\":\\\"https://example.org/ada\\\",\\\"image\\\":\\\"https://www.site.test/cache/seo/author-fe6671.png\\\",\\\"sameAs\\\":[\\\"https://a.example/ada\\\",\\\"https://b.example/ada\\\"]},\\\"speakable\\\":{\\\"@type\\\":\\\"SpeakableSpecification\\\",\\\"cssSelector\\\":[\\\"article\\\",\\\"h1\\\",\\\"h2\\\"]},\\\"keywords\\\":[\\\"cms\\\",\\\"php\\\"],\\\"isAccessibleForFree\\\":true},{\\\"@type\\\":\\\"FAQPage\\\",\\\"mainEntity\\\":[{\\\"@type\\\":\\\"Question\\\",\\\"name\\\":\\\"Première question ?\\\",\\\"acceptedAnswer\\\":{\\\"@type\\\":\\\"Answer\\\",\\\"text\\\":\\\"Première réponse.\\\"}},{\\\"@type\\\":\\\"Question\\\",\\\"name\\\":\\\"Sans réponse\\\"}]},{\\\"@type\\\":\\\"ImageObject\\\",\\\"name\\\":\\\"Une image\\\",\\\"caption\\\":\\\"Sa légende\\\",\\\"contentUrl\\\":\\\"https://www.site.test/cache/seo/photo-af0ada.png\\\"},{\\\"@type\\\":\\\"ImageObject\\\"},{\\\"@type\\\":\\\"VideoObject\\\",\\\"name\\\":\\\"Une vidéo\\\",\\\"description\\\":\\\"Sa description\\\",\\\"contentUrl\\\":\\\"https://example.org/video.mp4\\\"},{\\\"@type\\\":\\\"VideoObject\\\"}]}]\",\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "about": {
+                "url": "https://www.site.test/a-propos",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/a-propos.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"À propos\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/a-propos\"],[\"en\",\"https://www.site.test/about\"]],\"canonicalLink\":null,\"title\":\"À propos\",\"description\":null,\"image\":null,\"noIndex\":false,\"noFollow\":true,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":\"article\"},\"ogUrl\":\"https://www.site.test/a-propos\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Corporation\\\",\\\"name\\\":\\\"Blackcube\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"logo\\\":\\\"https://www.site.test/cache/seo/logo-8ace44.png\\\",\\\"email\\\":\\\"contact@example.org\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"addressLocality\\\":\\\"Paris\\\",\\\"addressCountry\\\":\\\"FR\\\"},\\\"vatID\\\":\\\"FR00000000000\\\",\\\"sameAs\\\":[\\\"https://a.example\\\",\\\"https://b.example\\\"],\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"email\\\":\\\"contact@example.org\\\"},\\\"foundingDate\\\":\\\"2010\\\",\\\"numberOfEmployees\\\":{\\\"@type\\\":\\\"QuantitativeValue\\\",\\\"value\\\":\\\"12\\\"}},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"WebPage\\\",\\\"name\\\":\\\"À propos\\\",\\\"headline\\\":\\\"À propos\\\",\\\"inLanguage\\\":\\\"fr\\\",\\\"isAccessibleForFree\\\":false}]}]\",\"mdAlternateUrl\":\"https://www.site.test/a-propos.md\",\"locale\":null}"
+            },
+            "aboutEn": {
+                "url": "http://www.site.test:8080/about?x=1",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<http://www.site.test/about.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"About\"],\"xeo\":{\"language\":\"en\",\"alternates\":[[\"en\",\"https://www.site.test/about\"],[\"fr\",\"https://www.site.test/a-propos\"]],\"canonicalLink\":null,\"title\":\"0\",\"description\":\"\",\"image\":null,\"noIndex\":false,\"noFollow\":false,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"http://www.site.test:8080/about?x=1\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Corporation\\\",\\\"name\\\":\\\"Blackcube\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"logo\\\":\\\"https://www.site.test/cache/seo/logo-8ace44.png\\\",\\\"email\\\":\\\"contact@example.org\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"addressLocality\\\":\\\"Paris\\\",\\\"addressCountry\\\":\\\"FR\\\"},\\\"vatID\\\":\\\"FR00000000000\\\",\\\"sameAs\\\":[\\\"https://a.example\\\",\\\"https://b.example\\\"],\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"email\\\":\\\"contact@example.org\\\"},\\\"foundingDate\\\":\\\"2010\\\",\\\"numberOfEmployees\\\":{\\\"@type\\\":\\\"QuantitativeValue\\\",\\\"value\\\":\\\"12\\\"}},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"WebPage\\\",\\\"inLanguage\\\":\\\"en\\\",\\\"author\\\":[{\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Ada Lovelace\\\",\\\"jobTitle\\\":\\\"Mathématicienne\\\",\\\"worksFor\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Analytical Engines\\\"},\\\"knowsAbout\\\":[\\\"Calcul\\\",\\\"Programmes\\\"],\\\"url\\\":\\\"https://example.org/ada\\\",\\\"image\\\":\\\"https://www.site.test/cache/seo/author-fe6671.png\\\",\\\"sameAs\\\":[\\\"https://a.example/ada\\\",\\\"https://b.example/ada\\\"]},{\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Grace\\\"}],\\\"isAccessibleForFree\\\":true},{\\\"@type\\\":\\\"FAQPage\\\",\\\"mainEntity\\\":[]}]}]\",\"mdAlternateUrl\":\"http://www.site.test/about.md\",\"locale\":null}"
+            },
+            "contact": {
+                "url": "http://www.example.com/contact",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<http://www.example.com/contact.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Contact\"],\"xeo\":{\"language\":\"en\",\"alternates\":[[\"en\",\"https://www.example.com/contact\"]],\"canonicalLink\":null,\"title\":\"Contact us\",\"description\":null,\"image\":\"@blfs/seo/missing.png\",\"noIndex\":false,\"noFollow\":false,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"http://www.example.com/contact\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Organization\\\",\\\"url\\\":\\\"https://www.example.com\\\"},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.example.com\\\",\\\"alternateName\\\":\\\"Example\\\",\\\"description\\\":\\\"An example site\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"WebPage\\\",\\\"name\\\":\\\"Contact us\\\",\\\"headline\\\":\\\"Contact us\\\",\\\"inLanguage\\\":\\\"en\\\",\\\"isAccessibleForFree\\\":true}]}]\",\"mdAlternateUrl\":\"http://www.example.com/contact.md\",\"locale\":null}"
+            },
+            "inactive": {
+                "url": "https://www.site.test/inactive",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "noSitemap": {
+                "url": "https://www.site.test/no-sitemap",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/no-sitemap.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"No sitemap\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/no-sitemap\"]],\"canonicalLink\":null,\"title\":null,\"description\":null,\"image\":null,\"noIndex\":null,\"noFollow\":null,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"https://www.site.test/no-sitemap\",\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/no-sitemap.md\",\"locale\":null}"
+            },
+            "sitemapOff": {
+                "url": "https://www.site.test/sitemap-off",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/sitemap-off.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Sitemap off\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/sitemap-off\"]],\"canonicalLink\":null,\"title\":null,\"description\":null,\"image\":null,\"noIndex\":null,\"noFollow\":null,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"https://www.site.test/sitemap-off\",\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/sitemap-off.md\",\"locale\":null}"
+            },
+            "slugOff": {
+                "url": "https://www.site.test/slug-off",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "plain": {
+                "url": "https://www.site.test/plain",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "news": {
+                "url": "https://www.site.test/tags/news",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/tags/news.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",null],\"xeo\":{\"language\":null,\"alternates\":[],\"canonicalLink\":null,\"title\":\"  \",\"description\":null,\"image\":null,\"noIndex\":false,\"noFollow\":false,\"keywords\":null,\"jsonLds\":null,\"twitter\":\"summary\",\"og\":null},\"ogUrl\":\"https://www.site.test/tags/news\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Corporation\\\",\\\"name\\\":\\\"Blackcube\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"logo\\\":\\\"https://www.site.test/cache/seo/logo-8ace44.png\\\",\\\"email\\\":\\\"contact@example.org\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"addressLocality\\\":\\\"Paris\\\",\\\"addressCountry\\\":\\\"FR\\\"},\\\"vatID\\\":\\\"FR00000000000\\\",\\\"sameAs\\\":[\\\"https://a.example\\\",\\\"https://b.example\\\"],\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"email\\\":\\\"contact@example.org\\\"},\\\"foundingDate\\\":\\\"2010\\\",\\\"numberOfEmployees\\\":{\\\"@type\\\":\\\"QuantitativeValue\\\",\\\"value\\\":\\\"12\\\"}},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"WebPage\\\",\\\"name\\\":\\\"\\\",\\\"headline\\\":\\\"\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"isAccessibleForFree\\\":true}]}]\",\"mdAlternateUrl\":\"https://www.site.test/tags/news.md\",\"locale\":null}"
+            },
+            "bare": {
+                "url": "https://www.site.test/bare",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/bare.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Bare\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/bare\"]],\"canonicalLink\":null,\"title\":null,\"description\":null,\"image\":null,\"noIndex\":null,\"noFollow\":null,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"https://www.site.test/bare\",\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/bare.md\",\"locale\":null}"
+            },
+            "contactOnWildcard": {
+                "url": "https://www.site.test/contact",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "excluded": {
+                "url": "https://www.site.test/admin/robots.txt",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "missing": {
+                "url": "https://www.site.test/missing",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": "next"
+            },
+            "redirect": {
+                "url": "https://www.site.test/old-page",
+                "locale": null,
+                "status": 301,
+                "headers": [
+                    [
+                        "Location",
+                        "https://example.org/new-page"
+                    ]
+                ],
+                "body": ""
+            },
+            "redirectPath": {
+                "url": "http://www.site.test/moved?x=1",
+                "locale": null,
+                "status": 302,
+                "headers": [
+                    [
+                        "Location",
+                        "/a-propos"
+                    ]
+                ],
+                "body": ""
+            },
+            "robots": {
+                "url": "https://www.site.test/robots.txt",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain"
+                    ]
+                ],
+                "body": "User-agent: *\nDisallow: /admin\nSitemap: https://localhost/sitemap.xml"
+            },
+            "robotsExample": {
+                "url": "http://www.example.com/robots.txt",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": ""
+            },
+            "sitemap": {
+                "url": "https://www.site.test/sitemap.xml",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/xml"
+                    ]
+                ],
+                "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://www.site.test/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>https://www.site.test/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>https://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>https://www.site.test/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>"
+            },
+            "sitemapExample": {
+                "url": "http://www.example.com/sitemap.xml",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/xml"
+                    ]
+                ],
+                "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>http://www.example.com/a-propos</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.5</priority>\n  </url>\n  <url>\n    <loc>http://www.example.com/about</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>\n  <url>\n    <loc>http://www.example.com/</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n  <url>\n    <loc>http://www.example.com/contact</loc>\n    <lastmod>2026-03-04</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>http://www.example.com/plain?a=1&amp;b=&lt;2&gt;\"'</loc>\n    <lastmod>2026-03-04</lastmod>\n    <priority>0.25</priority>\n  </url>\n  <url>\n    <loc>http://www.example.com/tags/news</loc>\n    <lastmod>2026-01-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n</urlset>"
+            },
+            "llms": {
+                "url": "https://www.site.test/llms.txt",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n"
+            },
+            "llmsFr": {
+                "url": "https://www.site.test/llms.txt",
+                "locale": "fr",
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n"
+            },
+            "llmsEn": {
+                "url": "http://www.site.test/llms.txt",
+                "locale": "en",
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# The project\n\n- [Root](http://www.site.test/about.md): 0\n\n## Contact\n- [Contact](http://www.example.com/contact.md): Write to us\n"
+            },
+            "llmsDe": {
+                "url": "https://www.site.test/llms.txt",
+                "locale": "de",
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\n## Documentation\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n- [News](https://www.site.test/tags/news.md)\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n- [Bare](https://www.site.test/bare.md)\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n"
+            },
+            "llmsFull": {
+                "url": "https://www.site.test/llms-full.txt",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# Le projet\n\n> Un résumé\nsur deux lignes\n\n- [Racine](https://www.site.test/.md): La racine\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n\n## Documentation\n\n- [À propos](https://www.site.test/a-propos.md): Qui nous sommes\n\n\n\n\n- [News](https://www.site.test/tags/news.md)\n\n### Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n\n\n## Plain\n- [Plain](https://www.site.test/plain?a=1&b=<2>\"'.md)\n\n\n\n\n- [Bare](https://www.site.test/bare.md)\n\n\n\n\n- [Accueil encore](https://www.site.test/.md): Un contenu complet\n\nBienvenue\n\n### Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n#### Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n##### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n#### Agir\n\nMaintenant\n\n###### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n\n"
+            },
+            "llmsFullEn": {
+                "url": "https://www.site.test/llms-full.txt",
+                "locale": "en",
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/plain; charset=utf-8"
+                    ],
+                    [
+                        "Vary",
+                        "Accept-Language"
+                    ]
+                ],
+                "body": "# The project\n\n- [Root](https://www.site.test/about.md): 0\n\n### About us\n\nWho we are\n\n\n## Contact\n- [Contact](https://www.example.com/contact.md): Write to us\n\n\n\n"
+            },
+            "mdHome": {
+                "url": "https://www.site.test/.md",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/markdown; charset=utf-8"
+                    ]
+                ],
+                "body": "Bienvenue\n\n# Un CMS & plus\n\nTexte **riche** &eacute;crit\nsur deux lignes\n\n- un\n- deux\n\n![Héro](https://www.site.test/cache/seo/hero-c000ed.png)\n\n[En savoir plus](https://www.site.test/a-propos)\n[Contact](https://example.org/contact)\n\n## Un titre sur deux lignes\n\nUn [lien interne](https://www.site.test/a-propos), un [chemin](https://www.site.test/chemin), un [lien externe](https://example.org/x), une [ancre](#ancre), un [courriel](mailto:a@example.org) et une [route de tag](https://www.site.test/tags/news).\n\nSans niveau\n\n### \n\nSans titre\n\nUn paragraphe.\n\nUn autre, avec *emphase*.\n\n![Une photo](https://www.site.test/cache/seo/photo-af0ada.png)\n\nSans image\n\n\n\nUne image absente\n\n[Voir](https://example.org/voir)\n\n![Présente](https://www.site.test/cache/seo/photo-af0ada.png)\n\n[Lire](https://www.site.test/dcore-c-999999999)\n\n## Agir\n\nMaintenant\n\n#### Écrire\n\n[Contact](//cdn.example.org/contact)\n\nindex.php\n```php\n<?php\n\necho '<b>bold</b>';\n\n```\n\nUne question ?\n\nUne réponse.\n\n42\n\n**pour cent**\n\n![Logo](https://www.site.test/cache/seo/logo-8ace44.png)\n\nRapide\n\nUne ligne\n\nUne autre\n\n[Rapide](https://www.site.test/guide/demarrer)\n\nhttps://example.org/video.mp4\n"
+            },
+            "mdAbout": {
+                "url": "https://www.site.test/a-propos.md",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/markdown; charset=utf-8"
+                    ]
+                ],
+                "body": "\n"
+            },
+            "mdAboutEn": {
+                "url": "http://www.site.test/about.md",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/markdown; charset=utf-8"
+                    ]
+                ],
+                "body": "# About us\n\nWho we are\n"
+            },
+            "mdNews": {
+                "url": "https://www.site.test/tags/news.md",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/markdown; charset=utf-8"
+                    ]
+                ],
+                "body": "# Les nouvelles\n\nSans balise\n\n\n\n7\n\nnouvelles\n"
+            },
+            "mdInactive": {
+                "url": "https://www.site.test/inactive.md",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": ""
+            },
+            "mdMissing": {
+                "url": "https://www.site.test/missing.md",
+                "locale": null,
+                "status": 404,
+                "headers": [],
+                "body": ""
+            },
+            "mdContactExample": {
+                "url": "http://www.example.com/contact.md",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "text/markdown; charset=utf-8"
+                    ]
+                ],
+                "body": "\n"
+            },
+            "homeFr": {
+                "url": "https://www.site.test/",
+                "locale": "fr",
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/\"]],\"canonicalLink\":\"https://www.site.test/a-propos\",\"title\":\"Accueil <b>SEO</b>\",\"description\":\"La description &amp; le reste\",\"image\":\"@blfs/seo/hero.png\",\"noIndex\":true,\"noFollow\":false,\"keywords\":\"cms\\n\\n php \\n0\\n\",\"jsonLds\":null,\"twitter\":\"summary_large_image\",\"og\":\"website\"},\"ogUrl\":\"https://www.site.test/a-propos\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@graph\\\":[{\\\"@type\\\":\\\"Corporation\\\",\\\"name\\\":\\\"Blackcube\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"logo\\\":\\\"https://www.site.test/cache/seo/logo-8ace44.png\\\",\\\"email\\\":\\\"contact@example.org\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"address\\\":{\\\"@type\\\":\\\"PostalAddress\\\",\\\"streetAddress\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"addressLocality\\\":\\\"Paris\\\",\\\"addressCountry\\\":\\\"FR\\\"},\\\"vatID\\\":\\\"FR00000000000\\\",\\\"sameAs\\\":[\\\"https://a.example\\\",\\\"https://b.example\\\"],\\\"contactPoint\\\":{\\\"@type\\\":\\\"ContactPoint\\\",\\\"contactType\\\":\\\"customer service\\\",\\\"telephone\\\":\\\"+33 1 00 00 00 00\\\",\\\"email\\\":\\\"contact@example.org\\\"},\\\"foundingDate\\\":\\\"2010\\\",\\\"numberOfEmployees\\\":{\\\"@type\\\":\\\"QuantitativeValue\\\",\\\"value\\\":\\\"12\\\"}},{\\\"@type\\\":\\\"WebSite\\\",\\\"name\\\":\\\"Le site\\\",\\\"url\\\":\\\"https://www.site.test\\\",\\\"inLanguage\\\":\\\"fr-FR\\\",\\\"potentialAction\\\":{\\\"@type\\\":\\\"SearchAction\\\",\\\"target\\\":{\\\"@type\\\":\\\"EntryPoint\\\",\\\"urlTemplate\\\":\\\"https://example.org/search?q={search_term_string}\\\"},\\\"query-input\\\":\\\"required name=search_term_string\\\"}},{\\\"@type\\\":\\\"Article\\\",\\\"name\\\":\\\"Le titre du héros\\\",\\\"headline\\\":\\\"Le surtitre\\\",\\\"description\\\":\\\"La description du héros\\\",\\\"image\\\":\\\"https://www.site.test/cache/seo/photo-bbff03.png\\\",\\\"inLanguage\\\":\\\"fr\\\",\\\"author\\\":{\\\"@type\\\":\\\"Person\\\",\\\"name\\\":\\\"Ada Lovelace\\\",\\\"jobTitle\\\":\\\"Mathématicienne\\\",\\\"worksFor\\\":{\\\"@type\\\":\\\"Organization\\\",\\\"name\\\":\\\"Analytical Engines\\\"},\\\"knowsAbout\\\":[\\\"Calcul\\\",\\\"Programmes\\\"],\\\"url\\\":\\\"https://example.org/ada\\\",\\\"image\\\":\\\"https://www.site.test/cache/seo/author-fe6671.png\\\",\\\"sameAs\\\":[\\\"https://a.example/ada\\\",\\\"https://b.example/ada\\\"]},\\\"speakable\\\":{\\\"@type\\\":\\\"SpeakableSpecification\\\",\\\"cssSelector\\\":[\\\"article\\\",\\\"h1\\\",\\\"h2\\\"]},\\\"keywords\\\":[\\\"cms\\\",\\\"php\\\"],\\\"isAccessibleForFree\\\":true},{\\\"@type\\\":\\\"FAQPage\\\",\\\"mainEntity\\\":[{\\\"@type\\\":\\\"Question\\\",\\\"name\\\":\\\"Première question ?\\\",\\\"acceptedAnswer\\\":{\\\"@type\\\":\\\"Answer\\\",\\\"text\\\":\\\"Première réponse.\\\"}},{\\\"@type\\\":\\\"Question\\\",\\\"name\\\":\\\"Sans réponse\\\"}]},{\\\"@type\\\":\\\"ImageObject\\\",\\\"name\\\":\\\"Une image\\\",\\\"caption\\\":\\\"Sa légende\\\",\\\"contentUrl\\\":\\\"https://www.site.test/cache/seo/photo-af0ada.png\\\"},{\\\"@type\\\":\\\"ImageObject\\\"},{\\\"@type\\\":\\\"VideoObject\\\",\\\"name\\\":\\\"Une vidéo\\\",\\\"description\\\":\\\"Sa description\\\",\\\"contentUrl\\\":\\\"https://example.org/video.mp4\\\"},{\\\"@type\\\":\\\"VideoObject\\\"}]}]\",\"mdAlternateUrl\":null,\"locale\":\"fr\"}"
+            }
+        },
+        "bare": {
+            "home": {
+                "url": "https://www.site.test/",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "about": {
+                "url": "https://www.site.test/a-propos",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"À propos\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "bare": {
+                "url": "https://www.site.test/bare",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Bare\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            }
+        },
+        "xeoOnly": {
+            "home": {
+                "url": "https://www.site.test/",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/\"]],\"canonicalLink\":\"https://www.site.test/a-propos\",\"title\":\"Accueil <b>SEO</b>\",\"description\":\"La description &amp; le reste\",\"image\":\"@blfs/seo/hero.png\",\"noIndex\":true,\"noFollow\":false,\"keywords\":\"cms\\n\\n php \\n0\\n\",\"jsonLds\":null,\"twitter\":\"summary_large_image\",\"og\":\"website\"},\"ogUrl\":\"https://www.site.test/a-propos\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"count\\\":8}]\",\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "about": {
+                "url": "https://www.site.test/a-propos",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"À propos\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/a-propos\"],[\"en\",\"https://www.site.test/about\"]],\"canonicalLink\":null,\"title\":\"À propos\",\"description\":null,\"image\":null,\"noIndex\":false,\"noFollow\":true,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":\"article\"},\"ogUrl\":\"https://www.site.test/a-propos\",\"jsonLds\":\"[{\\\"@context\\\":\\\"https://schema.org\\\",\\\"count\\\":3}]\",\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "bare": {
+                "url": "https://www.site.test/bare",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Bare\"],\"xeo\":{\"language\":\"fr\",\"alternates\":[[\"fr\",\"https://www.site.test/bare\"]],\"canonicalLink\":null,\"title\":null,\"description\":null,\"image\":null,\"noIndex\":null,\"noFollow\":null,\"keywords\":null,\"jsonLds\":null,\"twitter\":null,\"og\":null},\"ogUrl\":\"https://www.site.test/bare\",\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            }
+        },
+        "mdOnly": {
+            "home": {
+                "url": "https://www.site.test/",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "about": {
+                "url": "https://www.site.test/a-propos",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/a-propos.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"À propos\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/a-propos.md\",\"locale\":null}"
+            },
+            "bare": {
+                "url": "https://www.site.test/bare",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/bare.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Bare\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/bare.md\",\"locale\":null}"
+            }
+        },
+        "noBuilder": {
+            "home": {
+                "url": "https://www.site.test/",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Accueil\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":null,\"locale\":null}"
+            },
+            "about": {
+                "url": "https://www.site.test/a-propos",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/a-propos.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"À propos\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/a-propos.md\",\"locale\":null}"
+            },
+            "bare": {
+                "url": "https://www.site.test/bare",
+                "locale": null,
+                "status": 200,
+                "headers": [
+                    [
+                        "Content-Type",
+                        "application/json"
+                    ],
+                    [
+                        "Link",
+                        "<https://www.site.test/bare.md>; rel=\"alternate\"; type=\"text/markdown\""
+                    ]
+                ],
+                "body": "{\"element\":[\"Content\",\"Bare\"],\"xeo\":null,\"ogUrl\":null,\"jsonLds\":null,\"mdAlternateUrl\":\"https://www.site.test/bare.md\",\"locale\":null}"
+            }
+        }
+    },
+    "quill": [
+        [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+        ],
+        [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        [
+            "plain text",
+            "plain text",
+            "plain text",
+            "plain text",
+            "plain text",
+            "plain text",
+            "plain text",
+            "plain text"
+        ],
+        [
+            "<p style=\"color: red;\">Hello <span style=\"font-size: 12px;\">world</span></p>",
+            "<p >Hello world</p>",
+            "<p style=\"color: red;\">Hello world</p>",
+            "<p >Hello world</p>",
+            "<p >Hello <span >world</span></p>",
+            "<p >Hello world</p>",
+            "<p >Hello world</p>",
+            "Hello world"
+        ],
+        [
+            "<ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>one</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>two</li></ol>",
+            "<ul><li>one</li><li>two</li></ul>",
+            "<ul><li>one</li><li>two</li></ul>",
+            "<ul><li>one</li><li>two</li></ul>",
+            "<ul><li>one</li><li>two</li></ul>",
+            "onetwo",
+            "onetwo",
+            "onetwo"
+        ],
+        [
+            "<ol><li data-list=\"ordered\"><span class=\"ql-ui\" contenteditable=\"false\"></span>first</li><li data-list=\"ordered\">second</li></ol>",
+            "<ol><li>first</li><li>second</li></ol>",
+            "<ol><li>first</li><li>second</li></ol>",
+            "<ol><li>first</li><li>second</li></ol>",
+            "<ol><li>first</li><li>second</li></ol>",
+            "firstsecond",
+            "firstsecond",
+            "firstsecond"
+        ],
+        [
+            "<ol><li data-list=\"bullet\">a</li></ol><p>x</p><ol><li data-list=\"ordered\">b</li></ol>",
+            "<ul><li>a</li></ul><p>x</p><ol></ol>",
+            "<ul><li>a</li></ul><p>x</p><ol></ol>",
+            "<ul><li>a</li></ul><p>x</p><ol><li>b</li></ol>",
+            "<ul><li>a</li></ul><p>x</p><ol></ol>",
+            "a<p>x</p>",
+            "a<p>x</p>",
+            "ax"
+        ],
+        [
+            "<ol>\n  <li data-list=\"bullet\" class=\"ql-indent-1\">indented</li>\n</ol>",
+            "<ul>\n  <li class=\"ql-indent-1\">indented</li>\n</ul>",
+            "<ul>\n  <li class=\"ql-indent-1\">indented</li>\n</ul>",
+            "<ul>\n  <li class=\"ql-indent-1\">indented</li>\n</ul>",
+            "<ul>\n  <li class=\"ql-indent-1\">indented</li>\n</ul>",
+            "\n  indented\n",
+            "\n  indented\n",
+            "\n  indented\n"
+        ],
+        [
+            "<ol><li>plain ol</li></ol>",
+            "<ol><li>plain ol</li></ol>",
+            "<ol><li>plain ol</li></ol>",
+            "<ol><li>plain ol</li></ol>",
+            "<ol><li>plain ol</li></ol>",
+            "plain ol",
+            "plain ol",
+            "plain ol"
+        ],
+        [
+            "<ol><li class=\"x\" data-list=\"bullet\">class first</li></ol>",
+            "<ol><li class=\"x\" data-list=\"bullet\">class first</li></ol>",
+            "<ol><li class=\"x\" data-list=\"bullet\">class first</li></ol>",
+            "<ol><li class=\"x\" data-list=\"bullet\">class first</li></ol>",
+            "<ol><li class=\"x\" data-list=\"bullet\">class first</li></ol>",
+            "class first",
+            "class first",
+            "class first"
+        ],
+        [
+            "<ol><li data-list=\"checked\">checked</li></ol>",
+            "<ol><li data-list=\"checked\">checked</li></ol>",
+            "<ol><li data-list=\"checked\">checked</li></ol>",
+            "<ol><li data-list=\"checked\">checked</li></ol>",
+            "<ol><li data-list=\"checked\">checked</li></ol>",
+            "checked",
+            "checked",
+            "checked"
+        ],
+        [
+            "<ul><li data-list=\"bullet\">already ul</li></ul>",
+            "<ul><li data-list=\"bullet\">already ul</li></ul>",
+            "<ul><li data-list=\"bullet\">already ul</li></ul>",
+            "<ul><li data-list=\"bullet\">already ul</li></ul>",
+            "<ul><li data-list=\"bullet\">already ul</li></ul>",
+            "already ul",
+            "already ul",
+            "already ul"
+        ],
+        [
+            "<p></p><p><br></p><p>&nbsp;</p><p> </p><p>kept</p>",
+            "<p>kept</p>",
+            "<p>kept</p>",
+            "<p></p><p><br></p><p>&nbsp;</p><p> </p><p>kept</p>",
+            "<p>kept</p>",
+            "<p>kept</p>",
+            "<p>kept</p>",
+            "kept"
+        ],
+        [
+            "<p><span class=\"x\">a <b>bold</b> c</span></p>",
+            "<p><span class=\"x\">a <b>bold</b> c</span></p>",
+            "<p><span class=\"x\">a <b>bold</b> c</span></p>",
+            "<p><span class=\"x\">a <b>bold</b> c</span></p>",
+            "<p><span class=\"x\">a <b>bold</b> c</span></p>",
+            "<p>a bold c</p>",
+            "<p>a bold c</p>",
+            "a bold c"
+        ],
+        [
+            "<p><span>one</span> and <span class=\"y\">two</span></p>",
+            "<p>one and two</p>",
+            "<p>one and two</p>",
+            "<p>one and two</p>",
+            "<p><span>one</span> and <span class=\"y\">two</span></p>",
+            "<p>one and two</p>",
+            "<p>one and two</p>",
+            "one and two"
+        ],
+        [
+            "<p><strong><em></em></strong></p>",
+            "<p><strong></strong></p>",
+            "<p><strong></strong></p>",
+            "<p><strong><em></em></strong></p>",
+            "<p><strong></strong></p>",
+            "<p></p>",
+            "<p><strong></strong></p>",
+            ""
+        ],
+        [
+            "<h2 style=\"a\">Title</h2><p style='single'>single quotes</p>",
+            "<h2 >Title</h2><p style='single'>single quotes</p>",
+            "<h2 style=\"a\">Title</h2><p style='single'>single quotes</p>",
+            "<h2 >Title</h2><p style='single'>single quotes</p>",
+            "<h2 >Title</h2><p style='single'>single quotes</p>",
+            "Title<p style='single'>single quotes</p>",
+            "Title<p style='single'>single quotes</p>",
+            "Titlesingle quotes"
+        ],
+        [
+            "<p style=\"\">empty style</p><p STYLE=\"x\">upper</p><p data-style=\"y\">data</p>",
+            "<p >empty style</p><p STYLE=\"x\">upper</p><p data->data</p>",
+            "<p style=\"\">empty style</p><p STYLE=\"x\">upper</p><p data-style=\"y\">data</p>",
+            "<p >empty style</p><p STYLE=\"x\">upper</p><p data->data</p>",
+            "<p >empty style</p><p STYLE=\"x\">upper</p><p data->data</p>",
+            "<p >empty style</p><p STYLE=\"x\">upper</p><p data->data</p>",
+            "<p >empty style</p><p STYLE=\"x\">upper</p><p data->data</p>",
+            "empty styleupperdata"
+        ],
+        [
+            "<p>line<br>break</p><p><br/></p><p><br /></p>",
+            "<p>line<br>break</p>",
+            "<p>line<br>break</p>",
+            "<p>line<br>break</p><p><br/></p><p><br /></p>",
+            "<p>line<br>break</p>",
+            "<p>linebreak</p>",
+            "<p>linebreak</p>",
+            "linebreak"
+        ],
+        [
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" style=\"x\">lien</a></p>",
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" >lien</a></p>",
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" style=\"x\">lien</a></p>",
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" >lien</a></p>",
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" >lien</a></p>",
+            "<p>é à ü — « »</p><p>lien</p>",
+            "<p>é à ü — « »</p><p><a href=\"https://example.org\" >lien</a></p>",
+            "é à ü — « »lien"
+        ],
+        [
+            "<div><p></p></div>",
+            "",
+            "",
+            "<div><p></p></div>",
+            "",
+            "",
+            "",
+            ""
+        ],
+        [
+            "<p>|</p><p>&</p><p>bbs</p><p>pub</p><b>snrb;</b>",
+            "<p>pub</p>",
+            "<p>pub</p>",
+            "<p>|</p><p>&</p><p>bbs</p><p>pub</p><b>snrb;</b>",
+            "<p>pub</p>",
+            "<p>pub</p>",
+            "<p>pub</p>",
+            "pub"
+        ],
+        [
+            "<P></P><p class=\"a\"></p><p class=\"a\"> </p>",
+            "",
+            "",
+            "<P></P><p class=\"a\"></p><p class=\"a\"> </p>",
+            "",
+            "",
+            "",
+            ""
+        ],
+        [
+            "<p>\n</p><p>\t</p><p> </p><p>\u2028</p>",
+            "<p> </p><p>\u2028</p>",
+            "<p> </p><p>\u2028</p>",
+            "<p>\n</p><p>\t</p><p> </p><p>\u2028</p>",
+            "<p> </p><p>\u2028</p>",
+            "<p> </p><p>\u2028</p>",
+            "<p> </p><p>\u2028</p>",
+            " \u2028"
+        ],
+        [
+            "<p>a</p><span></span><p>b</p>",
+            "<p>a</p>",
+            "<p>a</p>",
+            "<p>a</p><p>b</p>",
+            "<p>a</p>",
+            "<p>a</p>",
+            "<p>a</p>",
+            "a"
+        ],
+        [
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "<p>1 < 2</p><p>a > b</p>",
+            "1 < 2a > b"
+        ],
+        [
+            "<p>Hello <strong>bold</strong>, <em>em</em>, <a href=\"/x\">link</a><br>and <u>u</u></p><h3>Title</h3><ul><li>item</li></ul>",
+            "<p>Hello <strong>bold</strong>, <em>em</em>, <a href=\"/x\">link</a><br>and <u>u</u></p><h3>Title</h3><ul><li>item</li></ul>",
+            "<p>Hello <strong>bold</strong>, <em>em</em>, <a href=\"/x\">link</a><br>and <u>u</u></p><h3>Title</h3><ul><li>item</li></ul>",
+            "<p>Hello <strong>bold</strong>, <em>em</em>, <a href=\"/x\">link</a><br>and <u>u</u></p><h3>Title</h3><ul><li>item</li></ul>",
+            "<p>Hello <strong>bold</strong>, <em>em</em>, <a href=\"/x\">link</a><br>and <u>u</u></p><h3>Title</h3><ul><li>item</li></ul>",
+            "<p>Hello bold, em, linkand u</p>Titleitem",
+            "<p>Hello <strong>bold</strong>, em, <a href=\"/x\">link</a>and u</p>Titleitem",
+            "Hello bold, em, linkand uTitleitem"
+        ],
+        [
+            "<p>first</p><p>second <span style=\"color: rgb(0, 0, 0);\">colored</span></p>",
+            "<p>first</p><p>second colored</p>",
+            "<p>first</p><p>second colored</p>",
+            "<p>first</p><p>second colored</p>",
+            "<p>first</p><p>second <span >colored</span></p>",
+            "<p>first</p><p>second colored</p>",
+            "<p>first</p><p>second colored</p>",
+            "firstsecond colored"
+        ],
+        [
+            "<img src=\"/a.png\" style=\"width: 10px;\"><p>after</p>",
+            "<img src=\"/a.png\" ><p>after</p>",
+            "<img src=\"/a.png\" style=\"width: 10px;\"><p>after</p>",
+            "<img src=\"/a.png\" ><p>after</p>",
+            "<img src=\"/a.png\" ><p>after</p>",
+            "<p>after</p>",
+            "<p>after</p>",
+            "after"
+        ],
+        [
+            "<p>text<!-- comment --> end</p>",
+            "<p>text<!-- comment --> end</p>",
+            "<p>text<!-- comment --> end</p>",
+            "<p>text<!-- comment --> end</p>",
+            "<p>text<!-- comment --> end</p>",
+            "<p>text end</p>",
+            "<p>text end</p>",
+            "text end"
+        ]
+    ]
+}

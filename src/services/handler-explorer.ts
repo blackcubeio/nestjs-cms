@@ -25,6 +25,9 @@ import type { ICmsParameter, IExploredHandler, IRoutingHandlerOptions } from '..
  */
 @Injectable()
 export class HandlerExplorer {
+    /** The handler classes by their name: the registry and the descriptors of dcore name a class, the dispatch needs it. */
+    protected readonly handlerClasses = new Map<string, IHandlerClass>();
+
     protected readonly logger = new Logger(HandlerExplorer.name);
 
     constructor(
@@ -44,6 +47,8 @@ export class HandlerExplorer {
         if (typeof (handlerClass.prototype as Record<string, unknown>)[method] !== 'function') {
             throw new Error(`Method ${handlerClass.name}::${method}() does not exist`);
         }
+
+        this.register(handlerClass);
 
         const declared = Reflect.getMetadata(CMS_PARAMETERS_METADATA, handlerClass, method) as ICmsParameter[] | undefined;
 
@@ -76,6 +81,29 @@ export class HandlerExplorer {
                 routeProvider.add(handler.route, handler.handlerClass, handler.method, handler.errorCodes);
             }
         }
+    }
+
+    /**
+     * The handler class of that name, `null` when no handler of that name was analyzed nor registered.
+     */
+    getHandlerClass(name: string): IHandlerClass | null {
+        return this.handlerClasses.get(name) ?? null;
+    }
+
+    /**
+     * Keeps a handler class under its name. An analyzed handler is registered; the binding registers the handlers of
+     * its special routes.
+     *
+     * @throws Error when another class of the same name is registered: a handler is named by the name of its class
+     */
+    register(handlerClass: IHandlerClass): void {
+        const registered = this.handlerClasses.get(handlerClass.name) ?? null;
+
+        if (registered !== null && registered !== handlerClass) {
+            throw new Error(`Two handler classes are named ${handlerClass.name}: a handler is named by the name of its class`);
+        }
+
+        this.handlerClasses.set(handlerClass.name, handlerClass);
     }
 
     /**
