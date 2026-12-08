@@ -94,6 +94,23 @@ serves the whole application. A handler that takes `@Res()` without `passthrough
 
 Two handler classes of the same name are refused: a handler is named by the name of its class.
 
+## Types
+
+When the application starts, `TypeRegistrar` writes a `Type` for each route of the handlers no type carries yet. The
+administration then lists the type, and gives it its blocs.
+
+| Column | Value |
+|---|---|
+| `handler` | the route |
+| `name` | the route in words: `not-found` gives `not found`, `serverError` gives `server error` |
+| `contentAllowed`, `tagAllowed` | what the handler asks for: `@CmsContent()` allows the contents, `@CmsTag()` the tags, `@CmsContentOrTag()` and `@CmsElement()` both; a handler that asks for none of them allows both |
+
+- A type that carries the route is left as it is: its name, what it allows and its blocs belong to the
+  administration. No type is changed, no type is deleted.
+- When another type already has the name, nothing is written and it is logged.
+- dcore is configured (`Dcore.configure()`) in an `onModuleInit` at the latest. Without it nothing is written, and
+  it is logged.
+
 ## SEO data
 
 With `xeo`, the routing writes the SEO data of the page on the request (`ISsrRequest`) and in the `locals` of the
@@ -151,6 +168,8 @@ export class ErrorHandler {
 - The element is given by a parameter decorator; the PHP reads the type of the parameter.
 - The language is kept in a cookie; the PHP keeps it in its session.
 - The handlers are found among the providers when the application starts; the PHP scans files and caches the result.
+- A type is written for a route no type carries when the application starts; the PHP writes none, its
+  administration lists the routes of the PHP handlers.
 
 ## Scripts
 

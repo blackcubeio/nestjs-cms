@@ -35,6 +35,7 @@ export { type ISsrRequest } from './interfaces/ssr-request.interfaces';
 export { HandlerDispatcher } from './services/handler-dispatcher';
 export { HandlerExplorer } from './services/handler-explorer';
 export { LocaleManager } from './services/locale-manager';
+export { TypeRegistrar } from './services/type-registrar';
 export { SsrRoutingMiddleware } from './ssr-routing.middleware';
 export { SsrModule } from './ssr.module';
 export { SSR_MODULE_OPTIONS } from './ssr.module-definition';
