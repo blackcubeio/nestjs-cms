@@ -1,0 +1,61 @@
+{
+    "name": "@blackcube/nestjs-cms",
+    "version": "1.0.0-beta01",
+    "description": "Blackcube NestJS cms: the Blackcube CMS in a NestJS application — one module that reads its settings, gives dcore its connection and its files, mounts the routing of the pages, and writes and checks the CSRF token",
+    "author": "Philippe Gaultier <philippe@blackcube.io>",
+    "license": "BSD-3-Clause",
+    "type": "module",
+    "module": "./dist/index.es.js",
+    "main": "./dist/index.cjs",
+    "types": "./dist/types/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/types/index.d.ts",
+            "import": "./dist/index.es.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "dependencies": {
+        "@blackcube/dcore": "^1.0.0-beta01",
+        "@blackcube/fileprovider": "^1.0.0-beta01",
+        "@blackcube/nestjs-ssr": "^1.0.0-beta01",
+        "@blackcube/query": "^1.0.0-beta01",
+        "cookie-parser": "^1.4.7"
+    },
+    "devDependencies": {
+        "@nestjs/common": "^12.1.3",
+        "@nestjs/config": "^12.0.0",
+        "@nestjs/core": "^12.1.3",
+        "@nestjs/platform-express": "^12.1.3",
+        "@rollup/plugin-typescript": "^12.3.0",
+        "@types/cookie-parser": "^1.4.10",
+        "@types/express": "^5.0.6",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^26.6.5",
+        "jest": "^30.5.2",
+        "reflect-metadata": "^0.2.2",
+        "rimraf": "^6.1.2",
+        "rollup": "^4.53.3",
+        "rxjs": "^7.8.2",
+        "ts-jest": "^29.4.14",
+        "tslib": "^2.8.1",
+        "typescript": "^6.0.3"
+    },
+    "peerDependencies": {
+        "@nestjs/common": "^12.1.3",
+        "@nestjs/config": "^12.0.0",
+        "@nestjs/core": "^12.1.3",
+        "@nestjs/platform-express": "^12.1.3",
+        "reflect-metadata": "^0.2.2"
+    },
+    "scripts": {
+        "clean": "rimraf ./dist",
+        "build": "rollup -c",
+        "prebuild": "npm run clean && tsc --emitDeclarationOnly",
+        "build:watch": "rollup -cw",
+        "test": "node --env-file-if-exists=.env --experimental-vm-modules node_modules/jest/bin/jest.js"
+    }
+}
