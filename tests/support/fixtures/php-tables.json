@@ -1,0 +1,497 @@
+{
+    "prefix": "nodeDcore_",
+    "tables": [
+        {
+            "name": "nodeDcore_hosts",
+            "create": "CREATE TABLE `nodeDcore_hosts` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `siteName` varchar(255) DEFAULT NULL,\n  `siteAlternateName` varchar(255) DEFAULT NULL,\n  `siteDescription` text DEFAULT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": [
+                {
+                    "id": "1",
+                    "name": "*",
+                    "siteName": null,
+                    "siteAlternateName": null,
+                    "siteDescription": null,
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": null
+                }
+            ]
+        },
+        {
+            "name": "nodeDcore_languages",
+            "create": "CREATE TABLE `nodeDcore_languages` (\n  `id` varchar(6) NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `main` bit(1) NOT NULL DEFAULT b'0',\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": [
+                {
+                    "id": "de",
+                    "name": "Deutsh",
+                    "main": "1",
+                    "active": "0",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "en",
+                    "name": "English",
+                    "main": "1",
+                    "active": "0",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "es",
+                    "name": "Español",
+                    "main": "1",
+                    "active": "0",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "fr",
+                    "name": "Français",
+                    "main": "1",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "it",
+                    "name": "Italiano",
+                    "main": "1",
+                    "active": "0",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                }
+            ]
+        },
+        {
+            "name": "nodeDcore_contentTranslationGroups",
+            "create": "CREATE TABLE `nodeDcore_contentTranslationGroups` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_tagTranslationGroups",
+            "create": "CREATE TABLE `nodeDcore_tagTranslationGroups` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_slugs",
+            "create": "CREATE TABLE `nodeDcore_slugs` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `hostId` bigint(20) NOT NULL DEFAULT 1,\n  `path` varchar(255) NOT NULL DEFAULT '',\n  `targetUrl` varchar(255) DEFAULT NULL,\n  `httpCode` int(11) DEFAULT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `slugs__hostId_path_idx` (`hostId`,`path`),\n  CONSTRAINT `nodeDcore_slugs__hostId_fk` FOREIGN KEY (`hostId`) REFERENCES `nodeDcore_hosts` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_elasticSchemas",
+            "create": "CREATE TABLE `nodeDcore_elasticSchemas` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `schema` text DEFAULT NULL,\n  `mdMapping` text DEFAULT NULL,\n  `view` varchar(255) DEFAULT NULL,\n  `kind` varchar(255) NOT NULL DEFAULT 'common',\n  `builtin` bit(1) NOT NULL DEFAULT b'0',\n  `hidden` bit(1) NOT NULL DEFAULT b'0',\n  `order` int(11) NOT NULL DEFAULT 0,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx__elasticSchemas__name_kind` (`name`,`kind`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": [
+                {
+                    "id": "1",
+                    "name": "Organization",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"organizationType\": {\n            \"type\": \"string\",\n            \"multiple\": false,\n            \"format\": \"dropdownlist\",\n            \"items\": [\n                {\"title\": \"Organization\", \"value\": \"Organization\"},\n                {\"title\": \"Corporation\", \"value\": \"Corporation\"},\n                {\"title\": \"LocalBusiness\", \"value\": \"LocalBusiness\"},\n                {\"title\": \"OnlineStore\", \"value\": \"OnlineStore\"},\n                {\"title\": \"OnlineBusiness\", \"value\": \"OnlineBusiness\"},\n                {\"title\": \"EducationalOrganization\", \"value\": \"EducationalOrganization\"},\n                {\"title\": \"GovernmentOrganization\", \"value\": \"GovernmentOrganization\"},\n                {\"title\": \"MedicalOrganization\", \"value\": \"MedicalOrganization\"},\n                {\"title\": \"NGO\", \"value\": \"NGO\"},\n                {\"title\": \"SportsOrganization\", \"value\": \"SportsOrganization\"},\n                {\"title\": \"PerformingGroup\", \"value\": \"PerformingGroup\"},\n                {\"title\": \"Airline\", \"value\": \"Airline\"},\n                {\"title\": \"NewsMediaOrganization\", \"value\": \"NewsMediaOrganization\"},\n                {\"title\": \"ResearchOrganization\", \"value\": \"ResearchOrganization\"}\n            ],\n            \"title\": \"Organization type\",\n            \"description\": \"Schema.org subtype. Google recommends OnlineStore for e-commerce, LocalBusiness for brick-and-mortar.\",\n            \"default\": \"Organization\"\n        },\n        \"logo\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png, jpg, jpeg, svg\",\n            \"title\": \"Logo\",\n            \"description\": \"Square format recommended, minimum 112×112px. PNG, JPEG, SVG.\"\n        },\n        \"email\": {\n            \"type\": \"string\",\n            \"format\": \"email\",\n            \"maxLength\": 255,\n            \"title\": \"Contact email\",\n            \"description\": \"Organization's primary email.\"\n        },\n        \"telephone\": {\n            \"type\": \"string\",\n            \"pattern\": \"^\\\\+?[0-9\\\\s\\\\-\\\\.\\\\(\\\\)]{6,20}$\",\n            \"maxLength\": 30,\n            \"title\": \"Phone\",\n            \"description\": \"International format recommended: +33-1-42-68-53-00.\"\n        },\n        \"streetAddress\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"Address\",\n            \"description\": \"Street number and name.\"\n        },\n        \"postalCode\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z0-9\\\\s\\\\-]{2,10}$\",\n            \"maxLength\": 10,\n            \"title\": \"Postal code\",\n            \"description\": \"E.g.: 75008, 10115, SW1A 1AA.\"\n        },\n        \"addressLocality\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"City\"\n        },\n        \"addressRegion\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"Region\",\n            \"description\": \"Department, state, or region.\"\n        },\n        \"addressCountry\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z]{2}$\",\n            \"maxLength\": 2,\n            \"title\": \"Country\",\n            \"description\": \"ISO 3166-1 alpha-2 code (FR, US, DE, GB…).\"\n        },\n        \"vatID\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z]{2}[A-Z0-9]{2,13}$\",\n            \"maxLength\": 15,\n            \"title\": \"VAT number\",\n            \"description\": \"Intra-community VAT (e.g.: FR12345678901).\"\n        },\n        \"iso6523Code\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[0-9]{4}:[A-Z0-9]+$\",\n            \"maxLength\": 30,\n            \"title\": \"ISO 6523 code / SIRET\",\n            \"description\": \"ISO 6523 legal identifier (e.g.: 0009:44306184100039 for a SIRET).\"\n        },\n        \"sameAs\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Social networks and profiles\",\n            \"description\": \"One URL per line. LinkedIn, Twitter/X, Facebook, Instagram, YouTube, Wikidata…\"\n        },\n        \"contactType\": {\n            \"type\": \"string\",\n            \"multiple\": false,\n            \"format\": \"dropdownlist\",\n            \"items\": [\n                {\"title\": \"Customer service\", \"value\": \"customer service\"},\n                {\"title\": \"Sales\", \"value\": \"sales\"},\n                {\"title\": \"Technical support\", \"value\": \"technical support\"},\n                {\"title\": \"Billing\", \"value\": \"billing\"},\n                {\"title\": \"Reservations\", \"value\": \"reservations\"},\n                {\"title\": \"Credit card support\", \"value\": \"credit card support\"},\n                {\"title\": \"Emergency\", \"value\": \"emergency\"},\n                {\"title\": \"Baggage tracking\", \"value\": \"baggage tracking\"},\n                {\"title\": \"Roadside assistance\", \"value\": \"roadside assistance\"},\n                {\"title\": \"Package tracking\", \"value\": \"package tracking\"}\n            ],\n            \"title\": \"Contact type\",\n            \"description\": \"Primary contact point type.\"\n        },\n        \"foundingDate\": {\n            \"type\": \"string\",\n            \"pattern\": \"^\\\\d{4}(-\\\\d{2}(-\\\\d{2})?)?$\",\n            \"maxLength\": 10,\n            \"title\": \"Founding date\",\n            \"description\": \"Format: YYYY, YYYY-MM, or YYYY-MM-DD.\"\n        },\n        \"numberOfEmployees\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[0-9]+(-[0-9]+)?$\",\n            \"maxLength\": 15,\n            \"title\": \"Number of employees\",\n            \"description\": \"Exact number or range (e.g.: 3500, 10-50).\"\n        }\n    },\n    \"required\": []\n}\n",
+                    "mdMapping": null,
+                    "view": "organization",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "1",
+                    "order": "0",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "2",
+                    "name": "WebSite",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"inLanguage\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[a-z]{2}(-[A-Z]{2})?$\",\n            \"maxLength\": 5,\n            \"title\": \"Primary language\",\n            \"description\": \"BCP 47 code: fr, fr-FR, en-US, de-DE…\"\n        },\n        \"hasSearchAction\": {\n            \"type\": \"boolean\",\n            \"format\": \"checkbox\",\n            \"title\": \"Enable Sitelinks Searchbox\",\n            \"description\": \"Google displays a search field directly in the results.\",\n            \"default\": false\n        },\n        \"searchTarget\": {\n            \"type\": \"string\",\n            \"format\": \"uri\",\n            \"pattern\": \"^https?://.+\\\\{search_term_string\\\\}.*$\",\n            \"maxLength\": 500,\n            \"title\": \"Search URL\",\n            \"description\": \"URL template with {search_term_string}. E.g.: https://www.example.com/search?q={search_term_string}\"\n        }\n    },\n    \"required\": []\n}\n",
+                    "mdMapping": null,
+                    "view": "website",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "1",
+                    "order": "0",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "3",
+                    "name": "RawData",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"rawData\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Raw data\",\n            \"description\": \"Raw data\"\n        }\n    },\n    \"required\": [\n        \"rawData\"\n    ]\n}\n",
+                    "mdMapping": null,
+                    "view": "rawdata",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "1",
+                    "order": "0",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "4",
+                    "name": "Hero",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"overline\": {\n            \"type\": \"string\",\n            \"title\": \"Overline\",\n            \"description\": \"Section overline\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Hero title (h1)\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Teasing\",\n            \"description\": \"Teasing content\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Hero image\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"CTA button label\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"CTA target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        },\n        \"secondaryLabel\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"Secondary CTA button label\"\n        },\n        \"secondaryRoute\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Secondary CTA target element (internal route)\"\n        },\n        \"secondaryUrl\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Secondary Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"title\", \"description\", \"image\", \"alt\"]\n}\n",
+                    "mdMapping": ":::start:hero\n{?overline}\n\n# {title}\n\n{description:rich}\n\n![{alt}]({image})\n\n[{?label}]({route} OR {url})\n[{?secondaryLabel}]({secondaryRoute} OR {secondaryUrl})\n:::end",
+                    "view": "hero",
+                    "kind": "page",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "1",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "5",
+                    "name": "Section",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": 2, \"title\": \"H2\"},\n                {\"value\": 3, \"title\": \"H3\"},\n                {\"value\": 4, \"title\": \"H4\"},\n                {\"value\": 5, \"title\": \"H5\"},\n                {\"value\": 6, \"title\": \"H6\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"Heading level (h2-h6)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Section title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Introduction\",\n            \"description\": \"Section introduction text\"\n        }\n    },\n    \"required\": [\"level\", \"title\"]\n}\n",
+                    "mdMapping": ":::start:section\n{#level} {title}\n\n{?description:rich}\n:::end",
+                    "view": "section",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "1",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "6",
+                    "name": "Content",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"position\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"right\", \"title\": \"Right\"},\n                {\"value\": \"left\", \"title\": \"Left\"}\n            ],\n            \"title\": \"Position\",\n            \"description\": \"Image position\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Text\",\n            \"description\": \"Text content\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Accompanying image\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        }\n    },\n    \"required\": [\"description\"]\n}\n",
+                    "mdMapping": ":::start:content\n{description:rich}\n\n![{?alt}]({?image})\n:::end",
+                    "view": "content",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "2",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "7",
+                    "name": "Image",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent images\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Image file\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"title\": \"Caption\",\n            \"description\": \"Image caption\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Link\",\n            \"description\": \"Link text\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Link target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"image\", \"alt\"]\n}\n",
+                    "mdMapping": ":::start:image\n![{alt}]({image})\n\n{?description}\n\n[{?label}]({route} OR {url})\n:::end",
+                    "view": "image",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "3",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "8",
+                    "name": "Callout",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"info\", \"title\": \"Information\"},\n                {\"value\": \"warning\", \"title\": \"Warning\"},\n                {\"value\": \"success\", \"title\": \"Success\"},\n                {\"value\": \"danger\", \"title\": \"Danger\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"Callout type\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Callout title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Content\",\n            \"description\": \"Callout content\"\n        }\n    },\n    \"required\": [\"description\"]\n}\n",
+                    "mdMapping": ":::start:callout\n{?title}\n\n{description:rich}\n:::end",
+                    "view": "callout",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "4",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "9",
+                    "name": "CTA",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": 2, \"title\": \"H2\"},\n                {\"value\": 3, \"title\": \"H3\"},\n                {\"value\": 4, \"title\": \"H4\"},\n                {\"value\": 5, \"title\": \"H5\"},\n                {\"value\": 6, \"title\": \"H6\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"CTA heading level (h2-h6)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"CTA title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Accompanying text\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"Button label\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"level\", \"title\"]\n}\n",
+                    "mdMapping": ":::start:cta\n{#level} {title}\n\n{?description:rich}\n\n[{label}]({route} OR {url})\n:::end",
+                    "view": "cta",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "5",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "10",
+                    "name": "Media",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"URL\",\n            \"description\": \"Media URL (YouTube, Vimeo, Spotify, SoundCloud, etc.)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Media title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Media description\"\n        }\n    },\n    \"required\": [\"url\"]\n}\n",
+                    "mdMapping": ":::start:media\n{?title}\n\n{url}\n\n{?description:rich}\n:::end",
+                    "view": "media",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "6",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "11",
+                    "name": "FAQ",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent FAQ\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Question\",\n            \"description\": \"FAQ question\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Answer\",\n            \"description\": \"Answer to the question\"\n        }\n    },\n    \"required\": [\"title\", \"description\"]\n}\n",
+                    "mdMapping": ":::start:faq\n{title}\n\n{description:rich}\n:::end",
+                    "view": "faq",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "7",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "12",
+                    "name": "Code",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"language\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"php\", \"title\": \"PHP\"},\n                {\"value\": \"sql\", \"title\": \"SQL\"},\n                {\"value\": \"json\", \"title\": \"JSON\"},\n                {\"value\": \"typescript\", \"title\": \"Typescript\"},\n                {\"value\": \"html\", \"title\": \"HTML\"},\n                {\"value\": \"scss\", \"title\": \"SCSS\"},\n                {\"value\": \"javascript\", \"title\": \"Javascript\"},\n                {\"value\": \"css\", \"title\": \"CSS\"},\n                {\"value\": \"bash\", \"title\": \"Bash\"},\n                {\"value\": \"graphql\", \"title\": \"GraphQL\"},\n                {\"value\": \"yaml\", \"title\": \"YAML\"},\n                {\"value\": \"xml\", \"title\": \"XML\"},\n                {\"value\": \"markdown\", \"title\": \"Markdown\"}\n            ],\n            \"title\": \"Language\",\n            \"description\": \"Language for syntax highlighting\"\n        },\n        \"filename\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"File name\"\n        },\n        \"code\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Code\",\n            \"description\": \"Code block\"\n        }\n    },\n    \"required\": [\"language\", \"code\"]\n}\n",
+                    "mdMapping": ":::start:code\n{?filename}\n```{language}\n{code}\n```\n\n:::end",
+                    "view": "code",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "8",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "13",
+                    "name": "Contact",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Contact target element (leave empty to use self url)\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Section description\"\n        },\n        \"successTitle\": {\n            \"type\": \"string\",\n            \"title\": \"Success title\",\n            \"description\": \"Success title (h2)\"\n        },\n        \"successDescription\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Success\",\n            \"description\": \"Success message\"\n        }\n    },\n    \"required\": [\"successTitle\", \"successDescription\"]\n}\n",
+                    "mdMapping": ":::start:contact\n{?description:rich}\n\n## {successTitle}\n\n{successDescription:rich}\n:::end",
+                    "view": "contact",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "9",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "14",
+                    "name": "Feature",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent features\"\n        },\n        \"icon\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"svg\",\n            \"title\": \"Icon\",\n            \"description\": \"Icon file\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Icon alt attribute\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Feature title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Description\",\n            \"description\": \"Feature description\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Feature description (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Feature description link (used if no route)\"\n        }\n    },\n    \"required\": [\"icon\", \"alt\", \"title\", \"description\"]\n}\n",
+                    "mdMapping": ":::start:feature\n![{alt}]({icon})\n\n{title}\n\n{description}\n\n[{?title}]({?url})\n:::end",
+                    "view": "feature",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "10",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "15",
+                    "name": "Stat",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent stats\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Stat title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"title\": \"Description\",\n            \"description\": \"Stat description\"\n        }\n    },\n    \"required\": [\"title\", \"description\"]\n}\n",
+                    "mdMapping": ":::start:stat\n{title}\n\n{description}\n:::end",
+                    "view": "stat",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "11",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "16",
+                    "name": "Error",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Accompanying text\"\n        }\n    },\n    \"required\": []\n}\n",
+                    "mdMapping": null,
+                    "view": "error",
+                    "kind": "bloc",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "12",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "17",
+                    "name": "WebPage",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Page name\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Page description\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Main image\"\n        }\n    },\n    \"required\": [\"name\"]\n}\n",
+                    "mdMapping": null,
+                    "view": "webpage",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "1",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "18",
+                    "name": "FAQ",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Question\",\n            \"description\": \"Question text\"\n        },\n        \"acceptedAnswer\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Answer\",\n            \"description\": \"Accepted answer\"\n        }\n    },\n    \"required\": [\"name\", \"acceptedAnswer\"]\n}\n",
+                    "mdMapping": null,
+                    "view": "faq",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "2",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "19",
+                    "name": "Image",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Image name\"\n        },\n        \"caption\": {\n            \"type\": \"string\",\n            \"title\": \"Caption\",\n            \"description\": \"Image caption\"\n        },\n        \"contentUrl\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"URL\",\n            \"description\": \"Image file URL\"\n        }\n    },\n    \"required\": [\"name\", \"contentUrl\"]\n}\n",
+                    "mdMapping": null,
+                    "view": "image",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "3",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                },
+                {
+                    "id": "20",
+                    "name": "Video",
+                    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Video name\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Video description\"\n        },\n        \"contentUrl\": {\n            \"type\": \"string\",\n            \"title\": \"URL\",\n            \"description\": \"Video URL\"\n        }\n    },\n    \"required\": [\"name\", \"contentUrl\"]\n}\n",
+                    "mdMapping": null,
+                    "view": "video",
+                    "kind": "xeo",
+                    "builtin": "1",
+                    "hidden": "0",
+                    "order": "4",
+                    "active": "1",
+                    "dateCreate": "2026-11-30 17:43:11",
+                    "dateUpdate": "2026-11-30 17:43:11"
+                }
+            ]
+        },
+        {
+            "name": "nodeDcore_types",
+            "create": "CREATE TABLE `nodeDcore_types` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `handler` varchar(255) DEFAULT NULL,\n  `contentAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `tagAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `name` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_types_elasticSchemas",
+            "create": "CREATE TABLE `nodeDcore_types_elasticSchemas` (\n  `typeId` bigint(20) NOT NULL,\n  `elasticSchemaId` bigint(20) NOT NULL,\n  `allowed` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`typeId`,`elasticSchemaId`),\n  KEY `types_elasticSchemas__elasticSchemaId_fk` (`elasticSchemaId`),\n  CONSTRAINT `nodeDcore_types_elasticSchemas__elasticSchemaId_fk` FOREIGN KEY (`elasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_types_elasticSchemas__typeId_fk` FOREIGN KEY (`typeId`) REFERENCES `nodeDcore_types` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_contents",
+            "create": "CREATE TABLE `nodeDcore_contents` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) DEFAULT NULL,\n  `slugId` bigint(20) DEFAULT NULL,\n  `languageId` varchar(6) DEFAULT NULL,\n  `translationGroupId` bigint(20) DEFAULT NULL,\n  `typeId` bigint(20) DEFAULT NULL,\n  `elasticSchemaId` bigint(20) DEFAULT NULL,\n  `path` varchar(255) NOT NULL,\n  `left` decimal(25,22) NOT NULL,\n  `right` decimal(25,22) NOT NULL,\n  `level` int(11) NOT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateStart` datetime DEFAULT NULL,\n  `dateEnd` datetime DEFAULT NULL,\n  `_extras` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`_extras`)),\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `path` (`path`),\n  UNIQUE KEY `slugId` (`slugId`),\n  UNIQUE KEY `contents__translationGroupId_languageId_idx` (`translationGroupId`,`languageId`),\n  KEY `contents__languageId_fk` (`languageId`),\n  KEY `contents__typeId_fk` (`typeId`),\n  KEY `contents__elasticSchemaId_fk` (`elasticSchemaId`),\n  CONSTRAINT `nodeDcore_contents__elasticSchemaId_fk` FOREIGN KEY (`elasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_contents__languageId_fk` FOREIGN KEY (`languageId`) REFERENCES `nodeDcore_languages` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_contents__slugId_fk` FOREIGN KEY (`slugId`) REFERENCES `nodeDcore_slugs` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_contents__translationGroupId_fk` FOREIGN KEY (`translationGroupId`) REFERENCES `nodeDcore_contentTranslationGroups` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_contents__typeId_fk` FOREIGN KEY (`typeId`) REFERENCES `nodeDcore_types` (`id`) ON DELETE SET NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_tags",
+            "create": "CREATE TABLE `nodeDcore_tags` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `slugId` bigint(20) DEFAULT NULL,\n  `languageId` varchar(6) DEFAULT NULL,\n  `translationGroupId` bigint(20) DEFAULT NULL,\n  `typeId` bigint(20) DEFAULT NULL,\n  `elasticSchemaId` bigint(20) DEFAULT NULL,\n  `path` varchar(255) NOT NULL,\n  `left` decimal(25,22) NOT NULL,\n  `right` decimal(25,22) NOT NULL,\n  `level` int(11) NOT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `_extras` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`_extras`)),\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `path` (`path`),\n  UNIQUE KEY `slugId` (`slugId`),\n  UNIQUE KEY `tags__translationGroupId_languageId_idx` (`translationGroupId`,`languageId`),\n  KEY `tags__languageId_fk` (`languageId`),\n  KEY `tags__typeId_fk` (`typeId`),\n  KEY `tags__elasticSchemaId_fk` (`elasticSchemaId`),\n  CONSTRAINT `nodeDcore_tags__elasticSchemaId_fk` FOREIGN KEY (`elasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_tags__languageId_fk` FOREIGN KEY (`languageId`) REFERENCES `nodeDcore_languages` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_tags__slugId_fk` FOREIGN KEY (`slugId`) REFERENCES `nodeDcore_slugs` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_tags__translationGroupId_fk` FOREIGN KEY (`translationGroupId`) REFERENCES `nodeDcore_tagTranslationGroups` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_tags__typeId_fk` FOREIGN KEY (`typeId`) REFERENCES `nodeDcore_types` (`id`) ON DELETE SET NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_menus",
+            "create": "CREATE TABLE `nodeDcore_menus` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `hostId` bigint(20) DEFAULT NULL,\n  `languageId` varchar(6) NOT NULL,\n  `path` varchar(255) NOT NULL,\n  `left` decimal(25,22) NOT NULL,\n  `right` decimal(25,22) NOT NULL,\n  `level` int(11) NOT NULL,\n  `route` varchar(255) DEFAULT NULL,\n  `queryString` varchar(255) DEFAULT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `path` (`path`),\n  KEY `menus__languageId_hostId_name_idx` (`languageId`,`hostId`,`name`),\n  KEY `menus__hostId_fk` (`hostId`),\n  CONSTRAINT `nodeDcore_menus__hostId_fk` FOREIGN KEY (`hostId`) REFERENCES `nodeDcore_hosts` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_menus__languageId_fk` FOREIGN KEY (`languageId`) REFERENCES `nodeDcore_languages` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_blocs",
+            "create": "CREATE TABLE `nodeDcore_blocs` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `elasticSchemaId` bigint(20) NOT NULL,\n  `_extras` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`_extras`)),\n  `active` bit(1) NOT NULL DEFAULT b'0',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `blocs__elasticSchemaId_fk` (`elasticSchemaId`),\n  CONSTRAINT `nodeDcore_blocs__elasticSchemaId_fk` FOREIGN KEY (`elasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_contents_blocs",
+            "create": "CREATE TABLE `nodeDcore_contents_blocs` (\n  `contentId` bigint(20) NOT NULL,\n  `blocId` bigint(20) NOT NULL,\n  `order` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`contentId`,`blocId`),\n  KEY `contents_blocs__blocId_fk` (`blocId`),\n  CONSTRAINT `nodeDcore_contents_blocs__blocId_fk` FOREIGN KEY (`blocId`) REFERENCES `nodeDcore_blocs` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_contents_blocs__contentId_fk` FOREIGN KEY (`contentId`) REFERENCES `nodeDcore_contents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_contents_tags",
+            "create": "CREATE TABLE `nodeDcore_contents_tags` (\n  `contentId` bigint(20) NOT NULL,\n  `tagId` bigint(20) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`contentId`,`tagId`),\n  KEY `contents_tags__tagId_fk` (`tagId`),\n  CONSTRAINT `nodeDcore_contents_tags__contentId_fk` FOREIGN KEY (`contentId`) REFERENCES `nodeDcore_contents` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_contents_tags__tagId_fk` FOREIGN KEY (`tagId`) REFERENCES `nodeDcore_tags` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_tags_blocs",
+            "create": "CREATE TABLE `nodeDcore_tags_blocs` (\n  `tagId` bigint(20) NOT NULL,\n  `blocId` bigint(20) NOT NULL,\n  `order` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`tagId`,`blocId`),\n  KEY `tags_blocs__blocId_fk` (`blocId`),\n  CONSTRAINT `nodeDcore_tags_blocs__blocId_fk` FOREIGN KEY (`blocId`) REFERENCES `nodeDcore_blocs` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_tags_blocs__tagId_fk` FOREIGN KEY (`tagId`) REFERENCES `nodeDcore_tags` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_xeos",
+            "create": "CREATE TABLE `nodeDcore_xeos` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `slugId` bigint(20) NOT NULL,\n  `canonicalSlugId` bigint(20) DEFAULT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `image` varchar(255) DEFAULT NULL,\n  `description` text DEFAULT NULL,\n  `noindex` bit(1) DEFAULT b'0',\n  `nofollow` bit(1) DEFAULT b'0',\n  `og` bit(1) DEFAULT b'0',\n  `ogType` varchar(255) DEFAULT NULL,\n  `twitter` bit(1) DEFAULT b'0',\n  `twitterCard` varchar(255) DEFAULT NULL,\n  `jsonldType` varchar(50) DEFAULT 'WebPage',\n  `speakable` bit(1) DEFAULT b'0',\n  `keywords` text DEFAULT NULL,\n  `accessibleForFree` bit(1) DEFAULT b'1',\n  `active` bit(1) NOT NULL DEFAULT b'0',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `slugId` (`slugId`),\n  KEY `xeos__canonicalSlugId_fk` (`canonicalSlugId`),\n  CONSTRAINT `nodeDcore_xeos__canonicalSlugId_fk` FOREIGN KEY (`canonicalSlugId`) REFERENCES `nodeDcore_slugs` (`id`) ON DELETE SET NULL,\n  CONSTRAINT `nodeDcore_xeos__slugId_fk` FOREIGN KEY (`slugId`) REFERENCES `nodeDcore_slugs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_xeos_blocs",
+            "create": "CREATE TABLE `nodeDcore_xeos_blocs` (\n  `xeoId` bigint(20) NOT NULL,\n  `blocId` bigint(20) NOT NULL,\n  `order` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`xeoId`,`blocId`),\n  KEY `xeos_blocs__blocId_fk` (`blocId`),\n  CONSTRAINT `nodeDcore_xeos_blocs__blocId_fk` FOREIGN KEY (`blocId`) REFERENCES `nodeDcore_blocs` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_xeos_blocs__xeoId_fk` FOREIGN KEY (`xeoId`) REFERENCES `nodeDcore_xeos` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_schemas_schemas",
+            "create": "CREATE TABLE `nodeDcore_schemas_schemas` (\n  `regularElasticSchemaId` bigint(20) NOT NULL,\n  `xeoElasticSchemaId` bigint(20) NOT NULL,\n  `mapping` text NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`regularElasticSchemaId`,`xeoElasticSchemaId`),\n  KEY `schemas_schemas__xeoElasticSchemaId_fk` (`xeoElasticSchemaId`),\n  CONSTRAINT `nodeDcore_schemas_schemas__regularElasticSchemaId_fk` FOREIGN KEY (`regularElasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_schemas_schemas__xeoElasticSchemaId_fk` FOREIGN KEY (`xeoElasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": [
+                {
+                    "regularElasticSchemaId": "4",
+                    "xeoElasticSchemaId": "17",
+                    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"description\",\n        \"image\": \"image\"\n    }\n}",
+                    "dateCreate": "2026-11-30 17:43:14",
+                    "dateUpdate": "2026-11-30 17:43:14"
+                },
+                {
+                    "regularElasticSchemaId": "7",
+                    "xeoElasticSchemaId": "19",
+                    "mapping": "{\n    \"mapping\": {\n        \"alt\": \"name\",\n        \"description\": \"caption\",\n        \"image\": \"contentUrl\"\n    }\n}",
+                    "dateCreate": "2026-11-30 17:43:14",
+                    "dateUpdate": "2026-11-30 17:43:14"
+                },
+                {
+                    "regularElasticSchemaId": "10",
+                    "xeoElasticSchemaId": "20",
+                    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"description\",\n        \"url\": \"contentUrl\"\n    }\n}",
+                    "dateCreate": "2026-11-30 17:43:14",
+                    "dateUpdate": "2026-11-30 17:43:14"
+                },
+                {
+                    "regularElasticSchemaId": "11",
+                    "xeoElasticSchemaId": "18",
+                    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"acceptedAnswer\"\n    }\n}",
+                    "dateCreate": "2026-11-30 17:43:14",
+                    "dateUpdate": "2026-11-30 17:43:14"
+                }
+            ]
+        },
+        {
+            "name": "nodeDcore_sitemaps",
+            "create": "CREATE TABLE `nodeDcore_sitemaps` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `slugId` bigint(20) NOT NULL,\n  `frequency` varchar(64) DEFAULT 'daily',\n  `priority` float DEFAULT 0.5,\n  `active` bit(1) NOT NULL DEFAULT b'0',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `slugId` (`slugId`),\n  CONSTRAINT `nodeDcore_sitemaps__slugId_fk` FOREIGN KEY (`slugId`) REFERENCES `nodeDcore_slugs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_parameters",
+            "create": "CREATE TABLE `nodeDcore_parameters` (\n  `domain` varchar(64) NOT NULL,\n  `name` varchar(64) NOT NULL,\n  `value` text DEFAULT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`domain`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_globalXeos",
+            "create": "CREATE TABLE `nodeDcore_globalXeos` (\n  `hostId` bigint(20) NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `kind` varchar(255) NOT NULL,\n  `elasticSchemaId` bigint(20) NOT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'0',\n  `_extras` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`_extras`)),\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`hostId`,`kind`),\n  KEY `globalXeos__elasticSchemaId_fk` (`elasticSchemaId`),\n  CONSTRAINT `nodeDcore_globalXeos__elasticSchemaId_fk` FOREIGN KEY (`elasticSchemaId`) REFERENCES `nodeDcore_elasticSchemas` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_globalXeos__hostId_fk` FOREIGN KEY (`hostId`) REFERENCES `nodeDcore_hosts` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_authors",
+            "create": "CREATE TABLE `nodeDcore_authors` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `firstname` varchar(255) NOT NULL,\n  `lastname` varchar(255) NOT NULL,\n  `email` varchar(255) DEFAULT NULL,\n  `jobTitle` varchar(255) DEFAULT NULL,\n  `worksFor` text DEFAULT NULL,\n  `knowsAbout` text DEFAULT NULL,\n  `sameAs` text DEFAULT NULL,\n  `url` varchar(255) DEFAULT NULL,\n  `image` varchar(255) DEFAULT NULL,\n  `active` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_contents_authors",
+            "create": "CREATE TABLE `nodeDcore_contents_authors` (\n  `contentId` bigint(20) NOT NULL,\n  `authorId` bigint(20) NOT NULL,\n  `order` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`contentId`,`authorId`),\n  KEY `contents_authors__authorId_fk` (`authorId`),\n  CONSTRAINT `nodeDcore_contents_authors__authorId_fk` FOREIGN KEY (`authorId`) REFERENCES `nodeDcore_authors` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_contents_authors__contentId_fk` FOREIGN KEY (`contentId`) REFERENCES `nodeDcore_contents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_tags_authors",
+            "create": "CREATE TABLE `nodeDcore_tags_authors` (\n  `tagId` bigint(20) NOT NULL,\n  `authorId` bigint(20) NOT NULL,\n  `order` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`tagId`,`authorId`),\n  KEY `tags_authors__authorId_fk` (`authorId`),\n  CONSTRAINT `nodeDcore_tags_authors__authorId_fk` FOREIGN KEY (`authorId`) REFERENCES `nodeDcore_authors` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_tags_authors__tagId_fk` FOREIGN KEY (`tagId`) REFERENCES `nodeDcore_tags` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_llmMenus",
+            "create": "CREATE TABLE `nodeDcore_llmMenus` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `description` text DEFAULT NULL,\n  `contentId` bigint(20) DEFAULT NULL,\n  `tagId` bigint(20) DEFAULT NULL,\n  `path` varchar(255) NOT NULL,\n  `left` decimal(25,22) NOT NULL,\n  `right` decimal(25,22) NOT NULL,\n  `level` int(11) NOT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `path` (`path`),\n  UNIQUE KEY `llmMenus__contentId_tagId_name_idx` (`contentId`,`tagId`),\n  KEY `llmMenus__tagId_fk` (`tagId`),\n  CONSTRAINT `nodeDcore_llmMenus__contentId_fk` FOREIGN KEY (`contentId`) REFERENCES `nodeDcore_contents` (`id`) ON DELETE CASCADE,\n  CONSTRAINT `nodeDcore_llmMenus__tagId_fk` FOREIGN KEY (`tagId`) REFERENCES `nodeDcore_tags` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        },
+        {
+            "name": "nodeDcore_addons",
+            "create": "CREATE TABLE `nodeDcore_addons` (\n  `id` varchar(32) NOT NULL,\n  `version` varchar(32) DEFAULT NULL,\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "rows": []
+        }
+    ]
+}
