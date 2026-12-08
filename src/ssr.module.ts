@@ -27,6 +27,7 @@ import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
 import { HandlerDispatcher } from './services/handler-dispatcher';
 import { HandlerExplorer } from './services/handler-explorer';
 import { LocaleManager } from './services/locale-manager';
+import { TypeRegistrar } from './services/type-registrar';
 import { SsrRoutingMiddleware } from './ssr-routing.middleware';
 import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-definition';
 
@@ -36,6 +37,7 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
  *
  * The registry of `@blackcube/ssr` holds the handlers decorated with `@RoutingHandler()` that are providers of the
  * application, under those of the configuration. `HandlerDescriptorFactory` of `@blackcube/dcore` reads it.
+ * `TypeRegistrar` writes a `Type` for each of its routes no type carries, when the application starts.
  *
  * The routing middleware is mounted on the root of the application: it sees every request, with its URL whole.
  * `CmsExceptionFilter` is a filter of the whole application: the error pages of the CMS answer a route nothing
@@ -56,6 +58,7 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
         RobotsHandler,
         SitemapHandler,
         SsrRoutingMiddleware,
+        TypeRegistrar,
         {
             provide: APP_FILTER,
             useClass: CmsExceptionFilter,

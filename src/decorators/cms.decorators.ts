@@ -93,17 +93,21 @@ function createCmsDecorator(type: CmsParameterType): () => ParameterDecorator {
 }
 
 /**
- * The resolved `Content`. The handler is refused a `Tag`.
+ * The page itself when it is a `Content` (`Entities.Content`): for a route that serves contents only. On a page
+ * that is a `Tag` the request fails: `Handler expects Content but element is Tag`.
  */
 export const CmsContent = createCmsDecorator(CmsParameterType.CONTENT);
 
 /**
- * The resolved element, a `Content` or a `Tag`.
+ * The page itself, a `Content` or a `Tag` (`Entities.Content | Entities.Tag`): for a route that serves both. It is
+ * the same object as the one `@CmsContent()` or `@CmsTag()` gives, without their refusal.
  */
 export const CmsContentOrTag = createCmsDecorator(CmsParameterType.CONTENT_OR_TAG);
 
 /**
- * The `Element` of the resolved `Content` or `Tag`.
+ * The reference of the page, not the page (`Element` of `@blackcube/dcore`): its kind (`getType()`), its id
+ * (`getId()`), its route (`toRoute()`, `dcore-c-12`), and the page itself by `await getModel()`. For a handler that
+ * needs the route of the page rather than its data.
  */
 export const CmsElement = createCmsDecorator(CmsParameterType.ELEMENT);
 
@@ -113,11 +117,12 @@ export const CmsElement = createCmsDecorator(CmsParameterType.ELEMENT);
 export const CmsException = createCmsDecorator(CmsParameterType.EXCEPTION);
 
 /**
- * The `Slug` of the resolved element.
+ * The `Slug` of the page (`Entities.Slug`): its host and its path. `null` when the page has no slug.
  */
 export const CmsSlug = createCmsDecorator(CmsParameterType.SLUG);
 
 /**
- * The resolved `Tag`. The handler is refused a `Content`.
+ * The page itself when it is a `Tag` (`Entities.Tag`): for a route that serves tags only. On a page that is a
+ * `Content` the request fails: `Handler expects Tag but element is Content`.
  */
 export const CmsTag = createCmsDecorator(CmsParameterType.TAG);
