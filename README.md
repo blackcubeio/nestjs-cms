@@ -109,7 +109,17 @@ elastic properties, its blocs (`getBlocsQuery()`), its slug, its language. They 
 | `toRoute()` | `dcore-c-12` for the content 12, `dcore-t-7` for the tag 7: what a `route` field of a bloc or of a menu holds |
 | `await getModel()` | the page itself, the object `@CmsContentOrTag()` gives; it is not read again |
 
-A handler that takes `@CmsContentOrTag()` and needs the reference builds it: `Element.createFromModel(element)`.
+The reference is what the URL helpers of dcore work with: the route is their key.
+
+| Call | Value |
+|---|---|
+| `await Element.getLink(element.toRoute())` | the public URL of the page, `null` when it has none |
+| `await Element.getUrlsFromRoutes(routes)` | the public URLs of several pages by their route, read together and kept for the request |
+| `await Element.extractUrl(bloc, ['route', 'url'])` | the URL a bloc links to: the page of its `route` field, else its `url` field |
+
+So a handler that compares the page with the links of a menu or of a bloc, or that needs URLs by route, takes
+`@CmsElement()`. A handler that takes `@CmsContentOrTag()` and needs the reference builds it:
+`Element.createFromModel(element)`.
 
 `@RoutingHandler()` on a class names its method `handle`, or the one `method` gives. One instance of a handler
 serves the whole application. A handler that takes `@Res()` without `passthrough` answers itself.
