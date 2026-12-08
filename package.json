@@ -21,8 +21,9 @@
     "dependencies": {
         "@blackcube/dcore": "^1.0.0-beta01",
         "@blackcube/fileprovider": "^1.0.0-beta01",
-        "@blackcube/nestjs-ssr": "^1.0.0-beta01",
+        "@blackcube/php-js-toolkit": "^1.0.0-beta14",
         "@blackcube/query": "^1.0.0-beta01",
+        "@blackcube/ssr": "^1.0.0-beta01",
         "cookie-parser": "^1.4.7"
     },
     "devDependencies": {

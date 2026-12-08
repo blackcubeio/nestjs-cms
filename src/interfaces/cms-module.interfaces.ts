@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { ISsrModuleOptions } from '@blackcube/nestjs-ssr';
+import type { ISsrModuleOptions } from './ssr-module.interfaces';
 
 /**
  * The configuration of the module: the one of `SsrModule` — the routing of the pages — and what the CMS works with.

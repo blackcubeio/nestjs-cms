@@ -10,13 +10,15 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Entities, Models } from '@blackcube/dcore';
-import { CmsContentOrTag, type ISsrRequest, RoutingHandler } from '@blackcube/nestjs-ssr';
 import { Injectable, Module, Req } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { CmsModule } from '../../src/cms.module';
+import { CmsContentOrTag } from '../../src/decorators/cms.decorators';
+import { RoutingHandler } from '../../src/decorators/routing-handler.decorator';
 import type { ICmsModuleOptions } from '../../src/interfaces/cms-module.interfaces';
+import type { ISsrRequest } from '../../src/interfaces/ssr-request.interfaces';
 import { CsrfService } from '../../src/services/csrf.service';
 import { TABLE_PREFIX } from './dcore-tables';
 
