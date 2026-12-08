@@ -65,6 +65,10 @@ The default folders are under the folder the application is started from. Withou
 The environment is read by `@nestjs/config` (`.env`). The module exports its `ConfigModule`: an application that
 imports `CmsModule` injects `ConfigService` to read its own settings.
 
+`SettingsService` gives the settings above to the application (`getCacheUrl()`, `getFilesystemPath()`...), and two
+readings of the environment: `isDebug()` (`APP_DEBUG`), and `isEnabled(key)` for a flag of the application — on for
+`true`, `1` and `yes`.
+
 ## What the module does
 
 | | |

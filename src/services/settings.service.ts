@@ -84,4 +84,19 @@ export class SettingsService {
     getTemporaryPath(): string {
         return this.options.temporaryPath ?? join(process.cwd(), 'runtime', 'tmp');
     }
+
+    /**
+     * Whether the application runs in debug (`APP_DEBUG`).
+     */
+    isDebug(): boolean {
+        return this.isEnabled('APP_DEBUG');
+    }
+
+    /**
+     * Whether a flag of the environment is on: `true`, `1` or `yes`, in any case. A flag the environment does not
+     * name is off.
+     */
+    isEnabled(key: string): boolean {
+        return ['true', '1', 'yes'].includes(this.configService.get<string>(key, 'false').toLowerCase()) === true;
+    }
 }

@@ -77,6 +77,14 @@ describe('SettingsService', () => {
         expect(settings.getCacheUrl()).toBe('/cache');
     });
 
+    it('reads a flag of the environment: on for true, 1 and yes in any case, off for anything else and without it', () => {
+        const settings = createSettings({}, { APP_DEBUG: 'True', ONE: '1', YES: 'YES', OFF: 'false', ZERO: '0', OTHER: 'on' });
+
+        expect(settings.isDebug()).toBe(true);
+        expect(['ONE', 'YES', 'OFF', 'ZERO', 'OTHER', 'ABSENT'].map((key) => settings.isEnabled(key))).toEqual([true, true, false, false, false, false]);
+        expect(createSettings({}, {}).isDebug()).toBe(false);
+    });
+
     it('gives SsrModule its options, the paths of the cache added once to the ones the CMS leaves alone', () => {
         expect(createSettings({ xeo: true }, {}).getSsrOptions()).toMatchObject({ xeo: true, excludedPrefixes: ['cache/'] });
         expect(createSettings({ excludedPrefixes: ['assets/'] }, {}).getSsrOptions().excludedPrefixes).toEqual(['assets/', 'cache/']);
