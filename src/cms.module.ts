@@ -5,7 +5,6 @@
  */
 
 import { CacheFile, FileProvider, FilesystemType } from '@blackcube/fileprovider';
-import { type ISsrModuleOptions, SsrModule } from '@blackcube/nestjs-ssr';
 import { Connection } from '@blackcube/query';
 import { type DynamicModule, type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
@@ -13,11 +12,13 @@ import type { ExpressAdapter } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import type { CMS_MODULE_ASYNC_OPTIONS_TYPE } from './cms.module-definition';
 import type { ICmsModuleOptions } from './interfaces/cms-module.interfaces';
+import type { ISsrModuleOptions } from './interfaces/ssr-module.interfaces';
 import { CsrfMiddleware } from './middlewares/csrf.middleware';
 import { CsrfService } from './services/csrf.service';
 import { DcoreService } from './services/dcore.service';
 import { SettingsService } from './services/settings.service';
 import { SettingsModule } from './settings.module';
+import { SsrModule } from './ssr.module';
 
 /**
  * The Blackcube CMS in a NestJS application, by one import: `CmsModule.forRoot({ ... })`, or

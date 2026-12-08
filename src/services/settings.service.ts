@@ -5,7 +5,7 @@
  */
 
 import { join } from 'node:path';
-import type { ISsrModuleOptions } from '@blackcube/nestjs-ssr';
+import type { ISsrModuleOptions } from '../interfaces/ssr-module.interfaces';
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { CMS_MODULE_OPTIONS } from '../cms.module-definition';

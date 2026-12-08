@@ -1,0 +1,374 @@
+{
+    "php": "8.2.34",
+    "routes": [
+        "article",
+        "config-only",
+        "empty-range",
+        "error-403",
+        "error-404",
+        "error-5xx",
+        "error-code-bad-range",
+        "error-config-only",
+        "error-replaced",
+        "error-single",
+        "error-teapot",
+        "long-range",
+        "page",
+        "plain",
+        "replaced",
+        "reversed-range",
+        "short-range",
+        "tag"
+    ],
+    "handlers": {
+        "article": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Content",
+                "Blackcube\\Dcore\\Entities\\Slug"
+            ]
+        },
+        "config-only": {
+            "class": "Probe\\Config\\ConfigHandler",
+            "mode": "method",
+            "method": "error",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Tag"
+            ]
+        },
+        "empty-range": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "emptyRange",
+            "expects": []
+        },
+        "error-403": null,
+        "error-404": null,
+        "error-5xx": null,
+        "error-code-bad-range": null,
+        "error-config-only": null,
+        "error-replaced": null,
+        "error-single": null,
+        "error-teapot": null,
+        "long-range": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "longRange",
+            "expects": []
+        },
+        "page": {
+            "class": "Probe\\Handlers\\PageHandler",
+            "mode": "invoke",
+            "method": null,
+            "expects": [
+                "Content|Tag"
+            ]
+        },
+        "plain": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "plain",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Content"
+            ]
+        },
+        "replaced": {
+            "class": "Probe\\Config\\ConfigHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Slug"
+            ]
+        },
+        "reversed-range": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "reversedRange",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Content"
+            ]
+        },
+        "short-range": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "shortRange",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Tag"
+            ]
+        },
+        "tag": {
+            "class": "Probe\\Handlers\\BlogHandler",
+            "mode": "method",
+            "method": "list",
+            "expects": [
+                "Blackcube\\Dcore\\Helpers\\Element",
+                "Blackcube\\Dcore\\Entities\\Tag"
+            ]
+        }
+    },
+    "errorHandlers": {
+        "article": null,
+        "config-only": null,
+        "empty-range": null,
+        "error-403": {
+            "class": "Probe\\Handlers\\ForbiddenHandler",
+            "mode": "invoke",
+            "method": null,
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Tag",
+                "Throwable"
+            ],
+            "code": 403,
+            "min": null,
+            "max": null
+        },
+        "error-404": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "notFound",
+            "expects": [
+                "Content|Tag",
+                "Throwable"
+            ],
+            "code": 404,
+            "min": null,
+            "max": null
+        },
+        "error-5xx": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "server",
+            "expects": [
+                "Throwable",
+                "Blackcube\\Dcore\\Entities\\Content"
+            ],
+            "code": null,
+            "min": 500,
+            "max": 599
+        },
+        "error-code-bad-range": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "codeBadRange",
+            "expects": [
+                "Throwable"
+            ],
+            "code": 429,
+            "min": null,
+            "max": null
+        },
+        "error-config-only": {
+            "class": "Probe\\Config\\ConfigHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Slug",
+                "Throwable"
+            ],
+            "code": 451,
+            "min": null,
+            "max": null
+        },
+        "error-replaced": {
+            "class": "Probe\\Config\\ConfigHandler",
+            "mode": "method",
+            "method": "error",
+            "expects": [
+                "Throwable",
+                "Blackcube\\Dcore\\Entities\\Tag"
+            ],
+            "code": null,
+            "min": 410,
+            "max": 411
+        },
+        "error-single": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "single",
+            "expects": [
+                "Throwable"
+            ],
+            "code": null,
+            "min": 503,
+            "max": 503
+        },
+        "error-teapot": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499
+        },
+        "long-range": null,
+        "page": null,
+        "plain": null,
+        "replaced": null,
+        "reversed-range": null,
+        "short-range": null,
+        "tag": null
+    },
+    "statuses": {
+        "400": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "403": {
+            "class": "Probe\\Handlers\\ForbiddenHandler",
+            "mode": "invoke",
+            "method": null,
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Tag",
+                "Throwable"
+            ],
+            "code": 403,
+            "min": null,
+            "max": null,
+            "route": "error-403"
+        },
+        "404": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "notFound",
+            "expects": [
+                "Content|Tag",
+                "Throwable"
+            ],
+            "code": 404,
+            "min": null,
+            "max": null,
+            "route": "error-404"
+        },
+        "410": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "411": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "418": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "429": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "codeBadRange",
+            "expects": [
+                "Throwable"
+            ],
+            "code": 429,
+            "min": null,
+            "max": null,
+            "route": "error-code-bad-range"
+        },
+        "450": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "451": {
+            "class": "Probe\\Config\\ConfigHandler",
+            "mode": "method",
+            "method": "show",
+            "expects": [
+                "Blackcube\\Dcore\\Entities\\Slug",
+                "Throwable"
+            ],
+            "code": 451,
+            "min": null,
+            "max": null,
+            "route": "error-config-only"
+        },
+        "499": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "teapot",
+            "expects": [],
+            "code": 418,
+            "min": 400,
+            "max": 499,
+            "route": "error-teapot"
+        },
+        "500": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "server",
+            "expects": [
+                "Throwable",
+                "Blackcube\\Dcore\\Entities\\Content"
+            ],
+            "code": null,
+            "min": 500,
+            "max": 599,
+            "route": "error-5xx"
+        },
+        "503": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "server",
+            "expects": [
+                "Throwable",
+                "Blackcube\\Dcore\\Entities\\Content"
+            ],
+            "code": null,
+            "min": 500,
+            "max": 599,
+            "route": "error-5xx"
+        },
+        "599": {
+            "class": "Probe\\Handlers\\ErrorsHandler",
+            "mode": "method",
+            "method": "server",
+            "expects": [
+                "Throwable",
+                "Blackcube\\Dcore\\Entities\\Content"
+            ],
+            "code": null,
+            "min": 500,
+            "max": 599,
+            "route": "error-5xx"
+        },
+        "600": null
+    },
+    "logged": [
+        "RoutingHandler: invalid errorCodesRange for route \"empty-range\" — expected [min, max] with min <= max, got []",
+        "RoutingHandler: invalid errorCodesRange for route \"error-code-bad-range\" — expected [min, max] with min <= max, got [499,400]",
+        "RoutingHandler: invalid errorCodesRange for route \"long-range\" — expected [min, max] with min <= max, got [400,450,499]",
+        "RoutingHandler: invalid errorCodesRange for route \"reversed-range\" — expected [min, max] with min <= max, got [599,500]",
+        "RoutingHandler: invalid errorCodesRange for route \"short-range\" — expected [min, max] with min <= max, got [500]"
+    ]
+}

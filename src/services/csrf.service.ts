@@ -6,7 +6,7 @@
 
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { Dcore } from '@blackcube/dcore';
-import type { ISsrRequest } from '@blackcube/nestjs-ssr';
+import type { ISsrRequest } from '../interfaces/ssr-request.interfaces';
 import { Injectable } from '@nestjs/common';
 
 const MEMORY_KEY = 'cms.csrf.token';

@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import type { ISsrRequest } from '@blackcube/nestjs-ssr';
+import type { ISsrRequest } from '../interfaces/ssr-request.interfaces';
 import { Injectable, type NestMiddleware, UnprocessableEntityException } from '@nestjs/common';
 import type { NextFunction, Response } from 'express';
 import { CsrfService } from '../services/csrf.service';

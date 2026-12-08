@@ -4,24 +4,22 @@
  * @link https://www.blackcube.io
  */
 
-import { mkdir, mkdtemp } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Entities, Models } from '@blackcube/dcore';
-import { CmsContentOrTag, type ISsrRequest, RoutingHandler } from '@blackcube/nestjs-ssr';
-import { Injectable, Module, Req } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { type LoggerService, Module, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
-import { CmsModule } from '../../src/cms.module';
-import type { ICmsModuleOptions } from '../../src/interfaces/cms-module.interfaces';
-import { CsrfService } from '../../src/services/csrf.service';
-import { TABLE_PREFIX } from './dcore-tables';
+import type { NextFunction, Response } from 'express';
+import type { ISsrModuleOptions } from '../../src/interfaces/ssr-module.interfaces';
+import type { ISsrRequest } from '../../src/interfaces/ssr-request.interfaces';
+import { SsrModule } from '../../src/ssr.module';
+import { DenyGuard, NextController, SiteHandler } from './site-handlers';
 
 /**
- * An answer of the application: its status, its headers by their lowercase name, and its body.
+ * An answer of the application, in the form of the measure: the headers are the ones the PHP answers name —
+ * `Content-Type`, `Link`, `Location`, `Vary` — and the ones the handlers of the suite write.
  */
 export interface IGivenResponse {
     status: number;
@@ -29,144 +27,83 @@ export interface IGivenResponse {
     body: string;
 }
 
-/**
- * What the page of the suite answers.
- */
-export interface IGivenPage {
-    name: string;
-    method: string;
-    protocol: string;
-    token: string;
-    readsEnvironment: boolean;
-}
-
-/**
- * The folders of a case: the stored files, the uploads and the cache of the derived images.
- */
-export interface ISiteFolders {
-    filesystemPath: string;
-    temporaryPath: string;
-    cachePath: string;
-}
-
-/**
- * The handler of the pages of the suite. It is given the services an application takes from `CmsModule` alone: the
- * CSRF token of the visitor, and the `ConfigService` of `@nestjs/config`.
- */
-@Injectable()
-export class PageHandler {
-    constructor(
-        protected readonly csrfService: CsrfService,
-        protected readonly configService: ConfigService,
-    ) {
-    }
-
-    @RoutingHandler({ route: 'page' })
-    show(@Req() request: ISsrRequest, @CmsContentOrTag() element: Entities.Content | Entities.Tag): IGivenPage {
-        return {
-            name: element.getName() as string,
-            method: request.method,
-            protocol: request.protocol,
-            token: this.csrfService.getMaskedToken(request),
-            readsEnvironment: this.configService.get<string>('DB_URL') !== undefined,
-        };
-    }
-}
+const READ_HEADERS = ['Content-Type', 'Link', 'Location', 'Set-Cookie', 'Vary', 'X-Handler', 'X-Locale', 'X-Scope'];
 
 @Module({
+    controllers: [
+        NextController,
+    ],
     providers: [
-        PageHandler,
+        DenyGuard,
+        SiteHandler,
     ],
 })
 class SiteModule {
 }
 
 /**
- * The folders of a case, in a temporary folder.
+ * A NestJS application on the site of the measure, listening on a free port: `SsrModule` with the given options, the
+ * handlers of the suite, and a controller that answers what the routing lets through.
+ *
+ * The application trusts its proxy, as one behind a proxy does: the scheme of a request is `X-Forwarded-Proto`. The
+ * language of a request is the header `X-Test-Locale`, written on the request before the routing — the measure of
+ * the PHP writes the attribute `locale` the same way. A view is a `.tpl` file of `viewsPath`.
  */
-export async function createSiteFolders(): Promise<ISiteFolders> {
-    const root = await mkdtemp(join(tmpdir(), 'node-nest-cms-'));
-    const folders: ISiteFolders = {
-        filesystemPath: join(root, 'fs'),
-        temporaryPath: join(root, 'tmp'),
-        cachePath: join(root, 'cache'),
-    };
-
-    for (const folder of Object.values(folders)) {
-        await mkdir(folder);
-    }
-
-    return folders;
-}
-
-/**
- * A NestJS application that imports nothing but `CmsModule`, on the test database and the folders of the case,
- * listening on a free port. Nothing else is set on the application: what a page of the CMS needs is the module's.
- */
-export async function createSiteApplication(folders: ISiteFolders, options: ICmsModuleOptions = {}): Promise<NestExpressApplication> {
+export async function createSiteApplication(
+    options: ISsrModuleOptions,
+    viewsPath: string,
+    siteModule: Type = SiteModule,
+    logger: LoggerService | false = false,
+): Promise<NestExpressApplication> {
     const application = await NestFactory.create<NestExpressApplication>(
-        {
-            module: SiteModule,
-            imports: [
-                CmsModule.forRoot({
-                    databaseUrl: process.env.DB_URL as string,
-                    tablePrefix: TABLE_PREFIX,
-                    ...folders,
-                    ...options,
-                }),
-            ],
-        },
-        { logger: false },
+        { module: siteModule, imports: [SsrModule.forRoot(options)] },
+        { logger },
     );
 
+    await writeFile(join(viewsPath, 'page.tpl'), '');
+    application.engine('tpl', (_path: string, values: object, callback: (error: Error | null, rendered: string) => void) => {
+        const view = values as { title: string; mdAlternateUrl?: string };
+
+        callback(null, `<h1>${view.title}</h1><a href="${view.mdAlternateUrl ?? ''}">md</a>`);
+    });
+    application.setBaseViewsDir(viewsPath);
+    application.setViewEngine('tpl');
+    application.set('trust proxy', true);
+    application.use((request: ISsrRequest, _response: Response, next: NextFunction) => {
+        const locale = request.headers['x-test-locale'];
+
+        if (typeof locale === 'string') {
+            request.locale = locale;
+        }
+
+        next();
+    });
     await application.listen(0, '127.0.0.1');
 
     return application;
 }
 
 /**
- * Write the page of the suite: an active content under the path `hello`, of the type the module wrote for the route
- * `page` when the application started.
- */
-export async function writePage(): Promise<void> {
-    const type = await Models.Type.query().andWhere({ handler: 'page' }).one() as Models.Type;
-    const slug = new Models.Slug();
-
-    slug.setHostId(1);
-    slug.setPath('hello');
-    slug.setActive(true);
-    await slug.save();
-
-    const content = new Models.Content();
-
-    content.setName('Hello');
-    content.setLanguageId('fr');
-    content.setSlugId(slug.getId() as number);
-    content.setTypeId(type.getId() as number);
-    content.setActive(true);
-    await content.save();
-}
-
-/**
- * Send a request to the application.
+ * Send a GET request for a URL of the measure to the application: its host is the `Host` header, its scheme
+ * `X-Forwarded-Proto`, its path and its query string are sent as written.
  */
 export async function sendRequest(
     application: NestExpressApplication,
-    method: string,
-    path: string,
+    url: string,
     headers: Record<string, string> = {},
-    body = '',
 ): Promise<IGivenResponse> {
+    const parsed = new URL(url);
     const address = application.getHttpServer().address() as AddressInfo;
 
     return await new Promise<IGivenResponse>((resolve, reject) => {
         const sent = httpRequest({
             host: address.address,
             port: address.port,
-            method,
-            path,
+            method: 'GET',
+            path: `${parsed.pathname}${parsed.search}`,
             headers: {
-                'Host': 'localhost',
+                'Host': parsed.host,
+                'X-Forwarded-Proto': parsed.protocol.replace(':', ''),
                 ...headers,
             },
         }, (answer) => {
@@ -178,8 +115,12 @@ export async function sendRequest(
             answer.on('end', () => {
                 const given: Record<string, string> = {};
 
-                for (const [name, value] of Object.entries(answer.headers)) {
-                    given[name] = Array.isArray(value) === true ? (value as string[]).join(', ') : value as string;
+                for (const name of READ_HEADERS) {
+                    const value = answer.headers[name.toLowerCase()];
+
+                    if (value !== undefined) {
+                        given[name] = Array.isArray(value) === true ? (value as string[]).join(', ') : value as string;
+                    }
                 }
 
                 resolve({ status: answer.statusCode ?? 0, headers: given, body: Buffer.concat(chunks).toString() });
@@ -187,21 +128,6 @@ export async function sendRequest(
         });
 
         sent.on('error', reject);
-        sent.end(body);
+        sent.end();
     });
-}
-
-/**
- * Send a form to the application.
- */
-export async function sendForm(
-    application: NestExpressApplication,
-    path: string,
-    fields: Record<string, string>,
-    headers: Record<string, string> = {},
-): Promise<IGivenResponse> {
-    return await sendRequest(application, 'POST', path, {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        ...headers,
-    }, new URLSearchParams(fields).toString());
 }
