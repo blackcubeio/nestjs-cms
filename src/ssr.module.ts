@@ -113,6 +113,7 @@ import { ConfigurableModuleClass, SSR_MODULE_OPTIONS } from './ssr.module-defini
     exports: [
         HandlerDescriptorFactory,
         HandlerDispatcher,
+        JsonLdBuilder,
         Locale,
         LocaleManager,
         SsrRouteProvider,
