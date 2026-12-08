@@ -20,7 +20,7 @@ import {
     sendForm,
     sendRequest,
     writePage,
-} from './support/site-application';
+} from './support/cms-application';
 
 /**
  * A real Nest application that imports nothing but `CmsModule`, on a real base.
