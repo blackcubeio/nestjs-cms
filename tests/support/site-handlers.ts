@@ -5,7 +5,7 @@
  */
 
 import { Dcore, type Element, Entities } from '@blackcube/dcore';
-import { phpJsonEncode } from '@blackcube/php-js-toolkit';
+import { phpJsonEncode } from '@blackcube/php-compat';
 import {
     All,
     type CanActivate,
