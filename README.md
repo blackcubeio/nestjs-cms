@@ -121,7 +121,7 @@ import { CmsContentOrTag, RoutingHandler } from '@blackcube/nestjs-cms';
 export class PageHandler {
     @RoutingHandler({ route: 'page' })
     @Render('page')
-    show(@CmsContentOrTag() element: Entities.Content | Entities.Tag): { title: string } {
+    show(@CmsContentOrTag() element: Entities.Content | Entities.Tag): { title: string | null } {
         return { title: element.getName() };
     }
 }
@@ -220,13 +220,13 @@ type names the route of that handler — in the language of the request when the
 export class ErrorHandler {
     @RoutingHandler({ route: 'error-404', errorCode: 404 })
     @Render('error')
-    notFound(@CmsContent() content: Entities.Content, @CmsException() exception: Error): { title: string; message: string } {
+    notFound(@CmsContent() content: Entities.Content, @CmsException() exception: Error): { title: string | null; message: string } {
         return { title: content.getName(), message: exception.message };
     }
 
     @RoutingHandler({ route: 'error-5xx', errorCodesRange: [500, 599] })
     @Render('error')
-    server(@CmsContent() content: Entities.Content): { title: string } {
+    server(@CmsContent() content: Entities.Content): { title: string | null } {
         return { title: content.getName() };
     }
 }
@@ -234,8 +234,8 @@ export class ErrorHandler {
 
 - A handler says which statuses it answers: one status with `errorCode`, a range with `errorCodesRange`. For a
   status, the handler of that exact code is taken, else the first one whose range holds it.
-- The status is the one Nest would answer: the status of an `HttpException`, 500 for another error. It is the status
-  of the answer, whatever `@HttpCode()` says.
+- The status is the one Nest would answer: the status of an `HttpException`, the `statusCode` of an HTTP error of a
+  library, 500 for another error. It is the status of the answer, whatever `@HttpCode()` says.
 - Without an error handler for the status, or without an element for it, Nest answers.
 - When the error page itself throws, `CMS error handler failed, default error page used instead` is logged and Nest
   answers.
@@ -250,15 +250,21 @@ cookie `csrf`, which the scripts do not read; what is written in a page is the t
 each time.
 
 ```typescript
-@RoutingHandler({ route: 'page' })
-show(@Req() request: ISsrRequest, @CmsContentOrTag() element: Entities.Content | Entities.Tag): IGivenPage {
-    return {
-        name: element.getName() as string,
-        method: request.method,
-        protocol: request.protocol,
-        token: this.csrfService.getMaskedToken(request),
-        readsEnvironment: this.configService.get<string>('DB_URL') !== undefined,
-    };
+@Injectable()
+export class ContactHandler {
+    constructor(
+        protected readonly csrfService: CsrfService,
+    ) {
+    }
+
+    @RoutingHandler({ route: 'contact' })
+    @Render('contact')
+    show(@Req() request: ISsrRequest, @CmsContentOrTag() element: Entities.Content | Entities.Tag): { title: string | null; csrf: string } {
+        return {
+            title: element.getName(),
+            csrf: this.csrfService.getMaskedToken(request),
+        };
+    }
 }
 ```
 
