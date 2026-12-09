@@ -1,4 +1,4 @@
-# nestjs-cms — LLM documentation
+# @blackcube/nestjs-cms — LLM index
 
 ## Role
 
