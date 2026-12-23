@@ -11,6 +11,7 @@ Initial release.
   `@CmsSlug()` and `@CmsException()`.
 - The special routes, the redirects, the error pages, the SEO data, the language, the CSRF token, the cache of the
   derived images.
+- `defaultLocale`: the language of a request that asks for none the site handles, `llms.txt` included.
 - `TypeRegistrar`: a type written at start-up for each route no type carries.
 - `SsrModule`: the routing alone, for an application that configures `@blackcube/dcore` itself.
 - Documentation: `docs/` for developers, `llm-doc/` for LLMs, shipped in the package.

@@ -9,10 +9,12 @@ when there are some. With `mdAlternate`, `mdAlternateUrl` is written the same wa
 
 ## Language
 
-The language of a request is `request.locale`; it is absent when no language is set.
+The language of a request is `request.locale`; it is absent when no language is set and the module has no
+`defaultLocale`.
 
 - Before the route is resolved: the language of the cookie `locale` when the site handles it, else the one of
-  `Accept-Language` when the site handles it, else none.
+  `Accept-Language` when the site handles it, else `defaultLocale`, else none. `llms.txt`, `llms-full.txt` and the
+  error pages are given in this language.
 - When a `Content` or a `Tag` is resolved: its language, when the site handles it. It is written in the cookie
   `locale` (`HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` on https, no lifetime).
 

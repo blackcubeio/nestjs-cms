@@ -56,7 +56,7 @@ The environment names are the ones a PHP Blackcube application reads (`App\AppEn
 
 ## Tests
 
-`npm test` (jest, `node --env-file-if-exists=.env`): 9 spec files, 59 `it()` declarations in the sources — `cms-module`, `ssr-routing`, `error-pages`, `locale`, `type-registrar`, `handler-explorer`, `routing-handler`, `settings`, `accept-language`.
+`npm test` (jest, `node --env-file-if-exists=.env`): 9 spec files, 60 `it()` declarations in the sources — `cms-module`, `ssr-routing`, `error-pages`, `locale`, `type-registrar`, `handler-explorer`, `routing-handler`, `settings`, `accept-language`.
 
 - Real HTTP requests on a NestJS application, compared with what PHP answered. No mock.
 - The suites `CmsModule`, `SsrRoutingMiddleware`, `CmsExceptionFilter`, `LocaleManager` and `TypeRegistrar` need a database (`dbDescribe`, `tests/support/dcore-tables.ts:43-48`): `DB_URL` (`mysql://login:password@host:port/databaseName`), in `.env` (see `.env.example`) or in the environment. Without it they are skipped.

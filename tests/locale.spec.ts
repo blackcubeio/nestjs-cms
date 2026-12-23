@@ -118,6 +118,24 @@ dbDescribe('LocaleManager', () => {
         expect(english.body).toBe(measured.process.full.llmsEn.body);
     });
 
+    it('takes the default language of the module when the request asks for none the site handles', async () => {
+        await buildSsrSite(files, measured);
+        await activateLanguage('en');
+        application = await createSiteApplication({ defaultLocale: 'en' }, files.root);
+
+        const url = measured.process.full.llmsEn.url;
+        const nothing = await sendRequest(application, url);
+        const unhandled = await sendRequest(application, url, { 'Accept-Language': 'de' });
+        const french = await sendRequest(application, measured.process.full.llmsFr.url, { 'Accept-Language': 'fr' });
+        const missing = await sendRequest(application, 'http://www.site.test/missing', { 'Accept-Language': 'de' });
+
+        expect(nothing.body).toBe(measured.process.full.llmsEn.body);
+        expect(nothing.headers['Set-Cookie']).toBeUndefined();
+        expect(unhandled.body).toBe(measured.process.full.llmsEn.body);
+        expect(french.body).toBe(measured.process.full.llmsFr.body);
+        expect(missing.headers['X-Locale']).toBe('en');
+    });
+
     it('leaves the language to the application when the option is off', async () => {
         await buildSsrSite(files, measured);
         application = await createSiteApplication({ locale: false }, files.root);
