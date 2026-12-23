@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { phpLocaleAcceptFromHttp, phpLocaleGetPrimaryLanguage } from '@blackcube/php-js-toolkit';
+import { phpLocaleAcceptFromHttp, phpLocaleGetPrimaryLanguage } from '@blackcube/php-compat';
 
 /**
  * The language an `Accept-Language` header asks for, as the PHP reads it
@@ -12,7 +12,7 @@ import { phpLocaleAcceptFromHttp, phpLocaleGetPrimaryLanguage } from '@blackcube
  *
  *     $accept === '' ? '' : (string) Locale::getPrimaryLanguage(Locale::acceptFromHttp($accept) ?: '')
  *
- * The two functions of PHP are the ones of `@blackcube/php-js-toolkit`: the header is read and matched as the ICU of
+ * The two functions of PHP are the ones of `@blackcube/php-compat`: the header is read and matched as the ICU of
  * PHP does it. When the header matches no locale, the language is the one of the locale by default — what
  * `Locale::getPrimaryLanguage('')` gives.
  */

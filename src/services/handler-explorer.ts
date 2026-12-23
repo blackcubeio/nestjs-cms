@@ -6,7 +6,7 @@
 
 import 'reflect-metadata';
 import type { IHandlerInfo } from '@blackcube/dcore';
-import { phpJsonEncode } from '@blackcube/php-js-toolkit';
+import { phpJsonEncode } from '@blackcube/php-compat';
 import type { IErrorCodes, IHandlerClass, SsrRouteProvider } from '@blackcube/ssr';
 import { Injectable, Logger } from '@nestjs/common';
 import { DiscoveryService, MetadataScanner } from '@nestjs/core';
