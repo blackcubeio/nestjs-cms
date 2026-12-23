@@ -1,9 +1,17 @@
 {
     "name": "@blackcube/nestjs-cms",
-    "version": "1.0.0-beta01",
+    "version": "1.0.0",
     "description": "Blackcube NestJS cms: the Blackcube CMS in a NestJS application — one module that reads its settings, gives dcore its connection and its files, mounts the routing of the pages, and writes and checks the CSRF token",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
+    "homepage": "https://github.com/blackcubeio/nestjs-cms",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/blackcubeio/nestjs-cms.git"
+    },
+    "bugs": {
+        "url": "https://github.com/blackcubeio/nestjs-cms/issues"
+    },
     "type": "module",
     "module": "./dist/index.es.js",
     "main": "./dist/index.cjs",
@@ -16,14 +24,17 @@
         }
     },
     "files": [
-        "dist"
+        "dist",
+        "docs",
+        "llm-doc",
+        "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/dcore": "^1.0.0-beta01",
-        "@blackcube/fileprovider": "^1.0.0-beta01",
-        "@blackcube/php-compat": "^1.0.0-beta14",
-        "@blackcube/query": "^1.0.0-beta01",
-        "@blackcube/ssr": "^1.0.0-beta01",
+        "@blackcube/dcore": "^1.0.0",
+        "@blackcube/fileprovider": "^1.0.0",
+        "@blackcube/php-compat": "^1.0.0",
+        "@blackcube/query": "^1.0.0",
+        "@blackcube/ssr": "^1.0.0",
         "cookie-parser": "^1.4.7"
     },
     "devDependencies": {
@@ -57,6 +68,7 @@
         "build": "rollup -c",
         "prebuild": "npm run clean && tsc --emitDeclarationOnly",
         "build:watch": "rollup -cw",
+        "prepublishOnly": "npm run build",
         "test": "node --env-file-if-exists=.env --experimental-vm-modules node_modules/jest/bin/jest.js"
     }
 }
