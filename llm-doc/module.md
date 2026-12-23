@@ -40,7 +40,8 @@ export class AppModule {
 | `jsonLdTransformer` | `null` | `(jsonLds) => jsonLds`: the JSON-LD objects to use |
 | `mdAlternate: boolean` | `false` | the URL of the markdown version of a page and its `Link` header |
 | `specialPaths` | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.md` | keys `robots`, `sitemap`, `llms`, `llms-full`, `md-suffix`; a missing key keeps its default |
-| `locale: boolean` | `true` | `false`: the routing neither reads nor sets the language |
+| `defaultLocale: string` | none | the language of a request that asks for none the site handles; not checked against the `Language` rows |
+| `locale: boolean` | `true` | `false`: the routing neither reads nor sets the language, `defaultLocale` included |
 | `configHandlers`, `configErrorHandlers` | none | handlers by route; for the same route they replace a decorated handler |
 
 `xeo` and `mdAlternate` are on for `=== true` only, `locale` is off for `=== false` only (`src/ssr-routing.middleware.ts:53-58`).

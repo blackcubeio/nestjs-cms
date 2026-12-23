@@ -45,6 +45,7 @@ The options of the pages:
 | `jsonLdTransformer` | `null` | receives the JSON-LD objects of a page and returns the ones to use |
 | `mdAlternate` | `false` | gives the URL of the markdown version of a page, and its `Link` header |
 | `specialPaths` | `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.md` | keys `robots`, `sitemap`, `llms`, `llms-full`, `md-suffix`; a missing key keeps its default |
+| `defaultLocale` | none | the language of a request that asks for none the site handles |
 | `locale` | `true` | `false` leaves the language of a request to the application |
 | `configHandlers`, `configErrorHandlers` | none | handlers named by route in the configuration; for the same route they replace a decorated handler |
 

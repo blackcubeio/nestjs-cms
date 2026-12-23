@@ -35,7 +35,7 @@ It declares nothing to the registry: only the `@Cms*()` decorators say what a ha
 
 ## A language switch
 
-`LocaleManager` is exported: a controller of the application injects it and calls `await this.localeManager.set(request, response, lang)` with the Express request and response. The language is set on the request and written in the cookie `locale`; a language the site does not handle is ignored (`src/services/locale-manager.ts:61-71`). The next page of the CMS that is resolved sets the language to its own again (`src/ssr-routing.middleware.ts:194-196`).
+`LocaleManager` is exported: a controller of the application injects it and calls `await this.localeManager.set(request, response, lang)` with the Express request and response. The language is set on the request and written in the cookie `locale`; a language the site does not handle is ignored (`src/services/locale-manager.ts:69-79`). The next page of the CMS that is resolved sets the language to its own again (`src/ssr-routing.middleware.ts:194-196`).
 
 ## Protected members
 

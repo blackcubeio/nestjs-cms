@@ -61,9 +61,9 @@ A view reads `xeo`, `ogUrl`, `jsonLds` and `mdAlternateUrl` from the `locals` wi
 
 | Method | Behaviour |
 |---|---|
-| `await applyLocale(request)` | `request.locale` = the cookie `locale` when the site handles it, else the language of `Accept-Language` when the site handles it; else nothing is set (`:34-48`) |
+| `await applyLocale(request)` | `request.locale` = the cookie `locale` when the site handles it, else the language of `Accept-Language` when the site handles it; else the `request.locale` the application gave; else the option `defaultLocale`; else nothing is set (`:42-56`) |
 | `get(request): string` | `request.locale`, `''` when there is none |
-| `await set(request, response, lang)` | when the site handles `lang`: `request.locale = lang`, and the cookie `locale` is written — `httpOnly`, `path: '/'`, `sameSite: 'lax'`, `secure` on https, no lifetime. Another language is ignored (`:61-71`) |
+| `await set(request, response, lang)` | when the site handles `lang`: `request.locale = lang`, and the cookie `locale` is written — `httpOnly`, `path: '/'`, `sameSite: 'lax'`, `secure` on https, no lifetime. Another language is ignored (`:69-79`) |
 
 - The site handles the active `Language` rows (`Locale` of ssr).
 - `LocaleManager.COOKIE_NAME` = `'locale'`.

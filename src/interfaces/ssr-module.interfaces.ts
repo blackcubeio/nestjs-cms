@@ -13,12 +13,14 @@ import type { IConfigErrorHandler, IConfigHandler, IJsonLdTransformer, ISpecialP
  * handler. `excludedPrefixes` are the paths the CMS leaves alone. `xeo` builds the SEO data of a page, and
  * `jsonLdTransformer` receives its JSON-LD objects and returns the ones to use. `mdAlternate` gives the URL of the
  * markdown version of a page. `specialPaths` changes the paths of the special routes: a missing key keeps its
- * default. `locale` set to `false` leaves the language of a request to the application: the routing reads neither
- * the cookie `locale` nor `Accept-Language`, and does not write the language of a resolved page.
+ * default. `defaultLocale` is the language of a request that asks for none the site handles. `locale` set to `false`
+ * leaves the language of a request to the application: the routing reads neither the cookie `locale` nor
+ * `Accept-Language`, gives no default and does not write the language of a resolved page.
  */
 export interface ISsrModuleOptions {
     configErrorHandlers?: Record<string, IConfigErrorHandler | IConfigHandler>;
     configHandlers?: Record<string, IConfigHandler>;
+    defaultLocale?: string | null;
     excludedPrefixes?: string[];
     jsonLdTransformer?: IJsonLdTransformer | null;
     locale?: boolean;
