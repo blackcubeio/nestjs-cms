@@ -52,7 +52,7 @@ The environment names are the ones a PHP Blackcube application reads (`App\AppEn
 
 ## Build
 
-`npm run build` → `dist/`: CommonJS (`dist/index.cjs`), ES module (`dist/index.es.js`), declarations (`dist/types`). The archive holds `dist` only (`package.json`, `files`).
+`npm run build` → `dist/`: CommonJS (`dist/index.cjs`), ES module (`dist/index.es.js`), declarations (`dist/types`). The archive holds `dist`, `docs`, `llm-doc` and `CHANGELOG.md` (`package.json`, `files`).
 
 ## Tests
 
