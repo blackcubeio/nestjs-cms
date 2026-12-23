@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
 Initial release.
 
 - `CmsModule`: the CMS mounted by one import, its settings read from the options or from the environment.
