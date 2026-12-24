@@ -9,8 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 
 - The publication dates of the contents are compared in the time zone of `APP_TIMEZONE` (option `timezone`), in UTC
-  without it. They were compared in the one of the database server.
-- `@blackcube/query` 1.0.1.
+  without it. They were compared in the one of the database server. The option is the one of `@blackcube/query` 1.0.1.
 
 ## [1.0.0] - 2026-12-23
 

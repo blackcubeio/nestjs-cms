@@ -14,7 +14,7 @@ An application holds its handlers, its views and its own code only. A handler is
 | Entry | `dist/index.cjs` (CommonJS), `dist/index.es.js` (ES module), `dist/types/index.d.ts` |
 | Runtime exports | 32 — modules `CmsModule`, `SsrModule`, `SettingsModule`; tokens `CMS_MODULE_OPTIONS`, `SSR_MODULE_OPTIONS`; decorators `RoutingHandler`, `CmsContent`, `CmsTag`, `CmsContentOrTag`, `CmsElement`, `CmsSlug`, `CmsException`; enum `CmsParameterType`; services `SettingsService`, `DcoreService`, `CsrfService`, `LocaleManager`, `HandlerExplorer`, `HandlerDispatcher`, `TypeRegistrar`; middlewares `SsrRoutingMiddleware`, `CsrfMiddleware`; filter `CmsExceptionFilter`; handlers `AbstractTextHandler`, `RobotsHandler`, `SitemapHandler`, `LlmHandler`, `LlmFullHandler`, `MdHandler`, `RedirectHandler`; helpers `RequestUri`, `AcceptLanguage` (`src/index.ts:7-49`) |
 | Types | `ICmsModuleOptions`, `ISsrModuleOptions`, `ISsrRequest`, `IRoutingHandlerOptions`, `ICmsParameter`, `IExploredHandler`, `IHandlerCall`, `IResponseHeader` |
-| Dependencies | `@blackcube/dcore`, `@blackcube/fileprovider`, `@blackcube/ssr` (^1.0.0), `@blackcube/query` (^1.0.1), `@blackcube/php-compat` (^1.0.0), `cookie-parser` (^1.4.7) |
+| Dependencies | `@blackcube/dcore`, `@blackcube/fileprovider`, `@blackcube/query`, `@blackcube/ssr`, `@blackcube/php-compat` (^1.0), `cookie-parser` (^1.4.7) |
 | Peer dependencies | `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` (^12.1.3), `@nestjs/config` (^12.0.0), `reflect-metadata` (^0.2.2) |
 | HTTP platform | Express only (`ExpressAdapter`, `cookie-parser`, `response.locals`) |
 | Database | the one of `@blackcube/query`: MySQL |

@@ -30,11 +30,11 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/dcore": "^1.0.0",
-        "@blackcube/fileprovider": "^1.0.0",
-        "@blackcube/php-compat": "^1.0.0",
-        "@blackcube/query": "^1.0.1",
-        "@blackcube/ssr": "^1.0.0",
+        "@blackcube/dcore": "^1.0",
+        "@blackcube/fileprovider": "^1.0",
+        "@blackcube/php-compat": "^1.0",
+        "@blackcube/query": "^1.0",
+        "@blackcube/ssr": "^1.0",
         "cookie-parser": "^1.4.7"
     },
     "devDependencies": {
