@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
 ### Fixed
 
 - The publication dates of the contents are compared in the time zone of `APP_TIMEZONE` (option `timezone`), in UTC
