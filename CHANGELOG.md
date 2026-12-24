@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Without `APP_TIMEZONE`, the time zone of the database server is kept, as in 1.0.0. 1.0.1 compared the publication
+  dates in UTC.
+
 ## [1.0.1] - 2026-12-24
 
 ### Fixed

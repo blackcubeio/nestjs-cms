@@ -15,7 +15,7 @@ import type { ISsrModuleOptions } from './ssr-module.interfaces';
  *   (`127.0.0.1`), `DB_PORT` (`3306`) and `DB_DATABASE`.
  * - `tablePrefix`: `DB_TABLE_PREFIX`, none without it.
  * - `timezone`, the one the publication dates of the contents are compared in, an offset or a name the database server
- *   knows (`Europe/Paris`): `APP_TIMEZONE`, UTC without it.
+ *   knows (`Europe/Paris`): `APP_TIMEZONE`, the one of that server without it.
  * - `filesystemPath`, the folder the files of the contents are stored in (`@blfs`): `FILESYSTEM_LOCAL_PATH`.
  *
  * The others have a default, under the folder the application is started from:
