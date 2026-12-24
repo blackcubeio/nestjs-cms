@@ -1,6 +1,6 @@
 {
     "name": "@blackcube/nestjs-cms",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Blackcube NestJS cms: the Blackcube CMS in a NestJS application — one module that reads its settings, gives dcore its connection and its files, mounts the routing of the pages, and writes and checks the CSRF token",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
