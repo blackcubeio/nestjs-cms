@@ -22,7 +22,7 @@ npm install @blackcube/nestjs-cms @nestjs/common @nestjs/core @nestjs/platform-e
 | What | How |
 |---|---|
 | the import | `CmsModule.forRoot({ ... })` in its root module |
-| the settings | options of `forRoot()`, or the environment: `DB_USER`, `DB_DATABASE`, `FILESYSTEM_LOCAL_PATH` required; `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_TABLE_PREFIX` optional (`.env` read by `@nestjs/config`) |
+| the settings | options of `forRoot()`, or the environment: `DB_USER`, `DB_DATABASE`, `FILESYSTEM_LOCAL_PATH` required; `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_TABLE_PREFIX`, `APP_TIMEZONE` optional (`.env` read by `@nestjs/config`) |
 | a database | the tables of a Blackcube CMS, written by the migrations of the PHP packages: this package writes rows of `types` only |
 | the handlers | providers with `@RoutingHandler()`, one route for each type of page, and the error handlers |
 | the views | a view engine set on the Express application (`app.setViewEngine()`, `app.setBaseViewsDir()`) when a handler uses `@Render()`; the head written from `xeo`, `ogUrl`, `jsonLds`, `mdAlternateUrl` of the `locals` |
