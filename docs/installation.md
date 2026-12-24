@@ -58,6 +58,7 @@ environment of the application, under the names a PHP Blackcube application read
 |---|---|---|
 | `databaseUrl` | `DB_USER`, `DB_PASSWORD`, `DB_HOST` (`127.0.0.1`), `DB_PORT` (`3306`), `DB_DATABASE` | `mysql://login:password@host:port/databaseName` |
 | `tablePrefix` | `DB_TABLE_PREFIX`, else none | the prefix of the tables |
+| `timezone` | `APP_TIMEZONE`, else UTC | the time zone the publication dates of the contents are compared in: a name the database server knows (`Europe/Paris`), or an offset (`+01:00`) |
 | `filesystemPath` | `FILESYSTEM_LOCAL_PATH` | the folder the files of the contents are stored in (`@blfs`) |
 | `temporaryPath` | `runtime/tmp` | the folder an upload lands in (`@bltmp`) |
 | `cachePath` | `public/cache` | the folder the derived images are written in |

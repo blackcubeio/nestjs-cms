@@ -39,7 +39,7 @@ It declares nothing to the registry: only the `@Cms*()` decorators say what a ha
 
 ## Protected members
 
-No class is final. The providers of `CmsModule` and of `SsrModule` are listed in their `@Module()` (`src/cms.module.ts:36-89`, `src/ssr.module.ts:46-121`): no option replaces one of them by a subclass.
+No class is final. The providers of `CmsModule` and of `SsrModule` are listed in their `@Module()` (`src/cms.module.ts:36-90`, `src/ssr.module.ts:46-121`): no option replaces one of them by a subclass.
 
 | Class | Overridable |
 |---|---|

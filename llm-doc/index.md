@@ -28,7 +28,7 @@ An application holds its handlers, its views and its own code only. A handler is
 5. Two handler classes never share a name: a handler is named by the name of its class.
 6. An error handler is a handler with `errorCode` or `errorCodesRange`.
 7. The language of a request is `request.locale`; the SEO data are on the request and in `response.locals`. Type the request `ISsrRequest`.
-8. A setting that is not given as an option is read from the environment under the names of a PHP Blackcube application (`DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_TABLE_PREFIX`, `FILESYSTEM_LOCAL_PATH`).
+8. A setting that is not given as an option is read from the environment under the names of a PHP Blackcube application (`DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_TABLE_PREFIX`, `APP_TIMEZONE`, `FILESYSTEM_LOCAL_PATH`).
 9. Every request but `GET`, `HEAD` and `OPTIONS` carries the CSRF token: field `_csrf` or header `X-CSRF-Token`.
 10. Everything that reads the database is a promise: `await`.
 

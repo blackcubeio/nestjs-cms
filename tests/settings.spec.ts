@@ -69,6 +69,13 @@ describe('SettingsService', () => {
         expect(settings.getFilesystemPath()).toBe('/given/files');
     });
 
+    it('compares the publication dates in the time zone of the environment, in UTC without it', () => {
+        expect(createSettings({}, { APP_TIMEZONE: 'Europe/Paris' }).getTimezone()).toBe('Europe/Paris');
+        expect(createSettings({ timezone: 'Asia/Tokyo' }, { APP_TIMEZONE: 'Europe/Paris' }).getTimezone()).toBe('Asia/Tokyo');
+        expect(createSettings({}, {}).getTimezone()).toBe('+00:00');
+        expect(createSettings({}, { APP_TIMEZONE: '' }).getTimezone()).toBe('+00:00');
+    });
+
     it('works under the folder the application is started from when it is given no folder', () => {
         const settings = createSettings({}, {});
 

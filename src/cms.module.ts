@@ -43,6 +43,7 @@ import { SsrModule } from './ssr.module';
             useFactory: (settingsService: SettingsService): Connection => new Connection({
                 url: settingsService.getDatabaseUrl(),
                 tablePrefix: settingsService.getTablePrefix(),
+                timezone: settingsService.getTimezone(),
             }),
             inject: [
                 SettingsService,

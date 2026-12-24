@@ -11,6 +11,8 @@ import { ConfigService } from '@nestjs/config';
 import { CMS_MODULE_OPTIONS } from '../cms.module-definition';
 import type { ICmsModuleOptions } from '../interfaces/cms-module.interfaces';
 
+const UTC = '+00:00';
+
 /**
  * What the CMS works with: an option of the module when it is given, else the environment of the application under
  * the names of a PHP Blackcube application (`App\AppEnvironment` of blackcube/starter), else a default.
@@ -83,6 +85,16 @@ export class SettingsService {
      */
     getTemporaryPath(): string {
         return this.options.temporaryPath ?? join(process.cwd(), 'runtime', 'tmp');
+    }
+
+    /**
+     * The time zone the publication dates of the contents are compared in: `APP_TIMEZONE`, UTC without it or when it
+     * is empty.
+     */
+    getTimezone(): string {
+        const timezone = this.options.timezone ?? this.configService.get<string>('APP_TIMEZONE', UTC);
+
+        return timezone === '' ? UTC : timezone;
     }
 
     /**

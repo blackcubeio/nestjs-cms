@@ -14,6 +14,8 @@ import type { ISsrModuleOptions } from './ssr-module.interfaces';
  * - `databaseUrl`, `mysql://login:password@host:port/databaseName`: built from `DB_USER`, `DB_PASSWORD`, `DB_HOST`
  *   (`127.0.0.1`), `DB_PORT` (`3306`) and `DB_DATABASE`.
  * - `tablePrefix`: `DB_TABLE_PREFIX`, none without it.
+ * - `timezone`, the one the publication dates of the contents are compared in, an offset or a name the database server
+ *   knows (`Europe/Paris`): `APP_TIMEZONE`, UTC without it.
  * - `filesystemPath`, the folder the files of the contents are stored in (`@blfs`): `FILESYSTEM_LOCAL_PATH`.
  *
  * The others have a default, under the folder the application is started from:
@@ -29,4 +31,5 @@ export interface ICmsModuleOptions extends ISsrModuleOptions {
     filesystemPath?: string;
     tablePrefix?: string;
     temporaryPath?: string;
+    timezone?: string;
 }
