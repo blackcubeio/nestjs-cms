@@ -50,17 +50,17 @@ export class AppModule {
 
 | Option | Without it | Getter |
 |---|---|---|
-| `databaseUrl` | `mysql://<DB_USER>:<DB_PASSWORD>@<DB_HOST>:<DB_PORT>/<DB_DATABASE>`, login and password percent-encoded; `DB_PASSWORD` defaults to empty, `DB_HOST` to `127.0.0.1`, `DB_PORT` to `3306` | `getDatabaseUrl()` (`:42-56`) |
-| `tablePrefix` | `DB_TABLE_PREFIX`, else `''` | `getTablePrefix()` (`:79-81`) |
-| `timezone` | `APP_TIMEZONE`, else UTC (`+00:00`); an empty variable is UTC too. The zone of the MySQL session, so of `NOW()`, which the publication dates are compared with | `getTimezone()` (`:94-98`) |
-| `filesystemPath` | `FILESYSTEM_LOCAL_PATH` | `getFilesystemPath()` (`:61-63`) |
-| `temporaryPath` | `<cwd>/runtime/tmp` | `getTemporaryPath()` (`:86-88`) |
-| `cachePath` | `<cwd>/public/cache` | `getCachePath()` (`:31-33`) |
-| `cacheUrl` | `/cache` | `getCacheUrl()` (`:35-37`) |
+| `databaseUrl` | `mysql://<DB_USER>:<DB_PASSWORD>@<DB_HOST>:<DB_PORT>/<DB_DATABASE>`, login and password percent-encoded; `DB_PASSWORD` defaults to empty, `DB_HOST` to `127.0.0.1`, `DB_PORT` to `3306` | `getDatabaseUrl()` (`:40-54`) |
+| `tablePrefix` | `DB_TABLE_PREFIX`, else `''` | `getTablePrefix()` (`:77-79`) |
+| `timezone` | `APP_TIMEZONE`; absent or empty, nothing is set: the zone of the server is kept. The zone of the MySQL session, so of `NOW()`, which the publication dates are compared with | `getTimezone()` (`:92-96`) |
+| `filesystemPath` | `FILESYSTEM_LOCAL_PATH` | `getFilesystemPath()` (`:59-61`) |
+| `temporaryPath` | `<cwd>/runtime/tmp` | `getTemporaryPath()` (`:84-86`) |
+| `cachePath` | `<cwd>/public/cache` | `getCachePath()` (`:29-31`) |
+| `cacheUrl` | `/cache` | `getCacheUrl()` (`:33-35`) |
 
 - `DB_USER`, `DB_DATABASE` and `FILESYSTEM_LOCAL_PATH` are read with `ConfigService.getOrThrow()`: without them, and without the option that stands for them, the application does not start.
-- `getSsrOptions()` returns the options with `<cacheUrl without its slashes>/` added to `excludedPrefixes` (`:69-77`). Measured on the build, 2026-12-09: `{ cacheUrl: '/media/', excludedPrefixes: ['assets/'], xeo: true }` → `excludedPrefixes: ['assets/', 'media/']`; no option → `excludedPrefixes: ['cache/']`.
-- `isEnabled(key)`: `true` when the variable is `true`, `1` or `yes`, in any case; a variable the environment does not name is off. `isDebug()` is `isEnabled('APP_DEBUG')` (`:103-113`).
+- `getSsrOptions()` returns the options with `<cacheUrl without its slashes>/` added to `excludedPrefixes` (`:67-75`). Measured on the build, 2026-12-09: `{ cacheUrl: '/media/', excludedPrefixes: ['assets/'], xeo: true }` → `excludedPrefixes: ['assets/', 'media/']`; no option → `excludedPrefixes: ['cache/']`.
+- `isEnabled(key)`: `true` when the variable is `true`, `1` or `yes`, in any case; a variable the environment does not name is off. `isDebug()` is `isEnabled('APP_DEBUG')` (`:101-111`).
 
 The environment is read by `ConfigModule.forRoot()` of `@nestjs/config` (`.env` of the folder the application is started from). `SettingsModule` exports `ConfigModule` and `SettingsService` (`src/settings.module.ts`): an application that imports `CmsModule` injects `ConfigService` and `SettingsService`.
 

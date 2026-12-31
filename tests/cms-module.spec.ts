@@ -73,20 +73,26 @@ dbDescribe('CmsModule', () => {
         expect(type.getName()).toBe('page');
     });
 
-    it('opens a page at the hour of the time zone it is given, of UTC without one', async () => {
+    it('opens a page at the hour of the time zone it is given', async () => {
         const connection = application.get(Connection);
         const statuses: number[] = [];
 
         await connection.createCommand('UPDATE {{%contents}} SET [[dateStart]] = UTC_TIMESTAMP() + INTERVAL 1 HOUR').execute();
 
         // Tokyo is nine hours ahead of UTC all year, New York four or five behind
-        for (const timezone of [undefined, 'Asia/Tokyo', 'America/New_York']) {
+        for (const timezone of ['+00:00', 'Asia/Tokyo', 'America/New_York']) {
             await application.close();
             application = await createSiteApplication(folders, { timezone });
             statuses.push((await sendRequest(application, 'GET', '/hello')).status);
         }
 
         expect(statuses).toEqual([404, 200, 404]);
+    });
+
+    it('keeps the time zone of the database server when it is given none', async () => {
+        const zones = await application.get(Connection).createCommand('SELECT @@session.time_zone = @@global.time_zone').queryScalar();
+
+        expect(zones).toBe(1);
     });
 
     it('trusts the proxy of the application: the scheme of a request is the one the visitor asked', async () => {
