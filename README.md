@@ -62,7 +62,7 @@ export class PageHandler {
 
 | Package | |
 |---|---|
-| [`blackcube/ssr`](https://packagist.org/packages/blackcube/ssr) ([GitHub](https://github.com/blackcubeio/ssr)) | the PHP original, with its Yii and Laravel bindings |
+| [`blackcube/ssr`](https://packagist.org/packages/blackcube/ssr) ([GitHub](https://github.com/blackcubeio/ssr)) | the PHP original, with its Yii, Slim and Laravel bindings |
 
 ## Tests
 
