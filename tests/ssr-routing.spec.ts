@@ -153,6 +153,7 @@ dbDescribe('SsrRoutingMiddleware', () => {
             headers: {
                 'Content-Type': 'application/json; charset=utf-8',
                 'Link': '<https://www.site.test/a-propos.md>; rel="alternate"; type="text/markdown"',
+                'Vary': 'Accept',
                 'X-Handler': 'value',
             },
             body: '{"content":"À propos","slug":"a-propos","element":"Element","x":"1"}',
@@ -162,6 +163,7 @@ dbDescribe('SsrRoutingMiddleware', () => {
             headers: {
                 'Content-Type': 'text/html; charset=utf-8',
                 'Link': '<http://www.site.test/about.md>; rel="alternate"; type="text/markdown"',
+                'Vary': 'Accept',
             },
             body: '<h1>About</h1><a href="http://www.site.test/about.md">md</a>',
         });
@@ -170,10 +172,80 @@ dbDescribe('SsrRoutingMiddleware', () => {
             headers: {
                 'Content-Type': 'text/html; charset=utf-8',
                 'Link': '<https://www.site.test/bare.md>; rel="alternate"; type="text/markdown"',
+                'Vary': 'Accept',
                 'X-Handler': 'passthrough',
             },
             body: 'Bare',
         });
+    });
+
+    it('answers the markdown version of a page when the Accept header asks for it', async () => {
+        const site = await buildSsrSite(files, measured);
+
+        await giveHandler(site.contents.about, 'value');
+        await giveHandler(site.contents.aboutEn, 'rendered');
+        await giveHandler(site.contents.bare, 'passthrough');
+        application = await createSiteApplication(MEASURED_OPTIONS.full, files.root);
+
+        const asked = { Accept: 'text/markdown, text/html;q=0.9' };
+        const markdown = await sendRequest(application, 'http://www.site.test/about.md');
+        const rendered = await sendRequest(application, 'http://www.site.test/about', asked);
+        const value = await sendRequest(application, 'https://www.site.test/a-propos?x=1', asked);
+        const passthrough = await sendRequest(application, 'https://www.site.test/bare', asked);
+        const html = await sendRequest(application, 'http://www.site.test/about', { Accept: 'text/html, text/markdown;q=0.9' });
+
+        expect(describeGiven(markdown)).toEqual(describeMeasured(measured.process.full.mdAboutEn));
+        expect(rendered).toEqual({
+            status: 200,
+            headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Vary': 'Accept' },
+            body: markdown.body,
+        });
+        expect(value).toEqual({
+            status: 200,
+            headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Vary': 'Accept' },
+            body: measured.process.full.mdAbout.body,
+        });
+        expect(passthrough).toEqual({
+            status: 200,
+            headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Vary': 'Accept' },
+            body: (await sendRequest(application, 'https://www.site.test/bare.md')).body,
+        });
+        expect(html).toEqual({
+            status: 200,
+            headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Link': '<http://www.site.test/about.md>; rel="alternate"; type="text/markdown"',
+                'Vary': 'Accept',
+            },
+            body: '<h1>About</h1><a href="http://www.site.test/about.md">md</a>',
+        });
+    });
+
+    it('answers the redirection of a handler and the answer of a handler that answers itself, whatever the Accept header', async () => {
+        const site = await buildSsrSite(files, measured);
+
+        await giveHandler(site.contents.about, 'redirected');
+        application = await createSiteApplication(MEASURED_OPTIONS.full, files.root);
+
+        for (const headers of [{}, { Accept: 'text/markdown' }]) {
+            const redirected = await sendRequest(application, 'https://www.site.test/a-propos', headers);
+            const answeredItself = await sendRequest(application, 'https://www.site.test/bare', headers);
+            const slugRedirect = await sendRequest(application, 'https://www.site.test/old-page', headers);
+            const robots = await sendRequest(application, 'https://www.site.test/robots.txt', headers);
+
+            expect(redirected).toEqual({
+                status: 302,
+                headers: {
+                    'Content-Type': 'text/html; charset=utf-8',
+                    'Link': '<https://www.site.test/a-propos.md>; rel="alternate"; type="text/markdown"',
+                    'Location': '/about',
+                },
+                body: 'À propos',
+            });
+            expect(describeGiven(answeredItself)).toEqual(describeMeasured(measured.process.full.bare));
+            expect(describeGiven(slugRedirect)).toEqual(describeMeasured(measured.process.full.redirect));
+            expect(describeGiven(robots)).toEqual(describeMeasured(measured.process.full.robots));
+        }
     });
 
     it('lets Nest answer a refused guard and an element its handler does not expect, without the Link header', async () => {

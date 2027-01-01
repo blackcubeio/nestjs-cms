@@ -35,7 +35,7 @@ It declares nothing to the registry: only the `@Cms*()` decorators say what a ha
 
 ## A language switch
 
-`LocaleManager` is exported: a controller of the application injects it and calls `await this.localeManager.set(request, response, lang)` with the Express request and response. The language is set on the request and written in the cookie `locale`; a language the site does not handle is ignored (`src/services/locale-manager.ts:69-79`). The next page of the CMS that is resolved sets the language to its own again (`src/ssr-routing.middleware.ts:194-196`).
+`LocaleManager` is exported: a controller of the application injects it and calls `await this.localeManager.set(request, response, lang)` with the Express request and response. The language is set on the request and written in the cookie `locale`; a language the site does not handle is ignored (`src/services/locale-manager.ts:69-79`). The next page of the CMS that is resolved sets the language to its own again (`src/ssr-routing.middleware.ts:200-202`).
 
 ## Protected members
 
@@ -45,7 +45,7 @@ No class is final. The providers of `CmsModule` and of `SsrModule` are listed in
 |---|---|
 | `SsrRoutingMiddleware` | `process`, `prepareDispatch`, `getHandlerMap`, `formatMdAlternateLink`, and the protected members of `AbstractSsrRouting`; public `prepareErrorDispatch`, `resetDispatch` |
 | `CmsExceptionFilter` | `answer`, `answerErrorPage`, `extractStatusCode` |
-| `HandlerDispatcher` | `createHandlerCall`, `isResponseHandled`, `reply` |
+| `HandlerDispatcher` | `createHandlerCall`, `isResponseHandled`, `reply`; public `call`, `dispatch`, `write` |
 | `HandlerExplorer` | `exploreClass`, `extractErrorCodes` |
 | `TypeRegistrar` | `create`; public `buildName`, `register` |
 | `CsrfService` | `getKeptToken`, `getSentToken`, `getToken`, `unmask` |

@@ -27,7 +27,7 @@ export { SitemapHandler } from './handlers/sitemap.handler';
 export { AcceptLanguage } from './helpers/accept-language';
 export { RequestUri } from './helpers/request-uri';
 export { type ICmsModuleOptions } from './interfaces/cms-module.interfaces';
-export { type IHandlerCall, type IResponseHeader } from './interfaces/handler-dispatcher.interfaces';
+export { type IHandlerAnswer, type IHandlerCall, type IResponseHeader } from './interfaces/handler-dispatcher.interfaces';
 export {
     type ICmsParameter,
     type IExploredHandler,

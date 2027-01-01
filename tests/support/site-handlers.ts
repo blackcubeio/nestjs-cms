@@ -85,6 +85,13 @@ export class SiteHandler {
         return content.getName();
     }
 
+    @RoutingHandler({ route: 'redirected' })
+    @HttpCode(302)
+    @Header('Location', '/about')
+    redirected(@CmsContent() content: Entities.Content): string {
+        return content.getName();
+    }
+
     @RoutingHandler({ route: 'rendered' })
     @Render('page')
     rendered(@CmsContent() content: Entities.Content): { title: string } {

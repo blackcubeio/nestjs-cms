@@ -17,7 +17,7 @@ export class PageHandler {
 }
 ```
 
-The provider is listed in the `providers` of a module of the application. One instance serves the whole application: it is asked to Nest with `moduleRef.get(handlerClass, { strict: false })` (`src/services/handler-dispatcher.ts:89`).
+The provider is listed in the `providers` of a module of the application. One instance serves the whole application: it is asked to Nest with `moduleRef.get(handlerClass, { strict: false })` (`src/services/handler-dispatcher.ts:90`).
 
 ## `@RoutingHandler(options)` (`src/decorators/routing-handler.decorator.ts`)
 
@@ -84,15 +84,17 @@ The providers are read once, when the registry is built. No file is scanned, not
 
 ## How a handler is called and answered (`HandlerDispatcher`, `src/services/handler-dispatcher.ts`)
 
-`await dispatch(descriptor, data, request, response, next, statusCode = null)` (`:68-103`):
+`await call(descriptor, data, request, response, next, statusCode = null): IHandlerAnswer | null` (`:69-115`) calls the handler without writing its answer:
 
 1. The mode of the descriptor must be `method`: otherwise `Unknown handler mode: <mode>`. Its class must be a known handler: otherwise `Unknown handler class: <name>`.
 2. The method is the one of the descriptor, `HandlerDispatcher.DEFAULT_METHOD` = `'handle'` without one.
 3. `request.handlerData = data`; with `statusCode`, `response.status(statusCode)`.
-4. The method is called by Nest (`ExternalContextCreator`, guards, interceptors and filters on, context type `http`): guards, interceptors, pipes and exception filters of the handler run, and the route parameters of Nest are given. The call is built once for a class and a method (`:108-136`).
-5. The answer is written unless the handler takes `@Res()` or `@Next()` without `passthrough`, or the headers are already sent (`:100-102`, `:142-149`).
+4. The method is called by Nest (`ExternalContextCreator`, guards, interceptors and filters on, context type `http`): guards, interceptors, pipes and exception filters of the handler run, and the route parameters of Nest are given. The call is built once for a class and a method (`:145-173`).
+5. It returns what is left to write, `null` when the handler takes `@Res()` or `@Next()` without `passthrough`, or when the headers are already sent (`:102-112`, `:179-186`). What is left to write is an `IHandlerAnswer` (`src/interfaces/handler-dispatcher.interfaces.ts:28-33`): `callback` (the method), `result` (what it returned), `givenStatusCode` (the `statusCode` of the call) and `statusCode`, the status the answer is written with: the given one, else the one of `@HttpCode()`, else the one of the response.
 
-Writing the answer (`reply()`, `:155-179`):
+`await write(answer, response)` (`:138-140`) writes it. `await dispatch(descriptor, data, request, response, next, statusCode = null)` (`:120-133`) is `call()` then `write()`: the error pages and the markdown version of a page use it. The routing calls the two apart, to look at the status in between (`request.md`).
+
+Writing the answer (`reply()`, `:192-216`):
 
 | Declared on the method | Effect |
 |---|---|
