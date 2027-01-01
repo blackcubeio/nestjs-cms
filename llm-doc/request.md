@@ -7,7 +7,7 @@
 3. `SsrRoutingMiddleware.use()`: the whole rest of the request, the controllers of the application included, runs inside `Dcore.scope()` (`src/ssr-routing.middleware.ts:109-113`).
 4. A request no handler answers goes on (`next()`): the controllers of the application answer it; when nothing does, Nest throws a `NotFoundException` and `CmsExceptionFilter` answers.
 
-## Routing (`SsrRoutingMiddleware.process()`, `src/ssr-routing.middleware.ts:178-206`)
+## Routing (`SsrRoutingMiddleware.process()`, `src/ssr-routing.middleware.ts:184-239`)
 
 `SsrRoutingMiddleware extends AbstractSsrRouting` of `@blackcube/ssr` (its `llm-doc`, `routing.md`).
 
@@ -20,7 +20,18 @@
 | 5 | `data = await descriptor.getData()`; the slug id and the language of the element are read from it |
 | 6 | with `locale` and a language: `localeManager.set(request, response, languageId)` |
 | 7 | the SEO data are written (`prepareDispatch()`), and the `Link` header of the markdown version is appended |
-| 8 | `handlerDispatcher.dispatch(descriptor, data, request, response, next)` |
+| 8 | `handlerDispatcher.call(descriptor, data, request, response, next)`: the handler is called. It answered itself (`null`) → nothing more |
+| 9 | for an element with a slug whose answer is not a redirection (`answer.statusCode` outside 300–399): `negotiatedMarkdownHandler(path, request.headers.accept ?? '')` of ssr, and `Vary: Accept` is appended |
+| 10 | a markdown descriptor → the headers the handler set are removed, the SEO data and the `Link` header are taken back (`resetDispatch()`), and the `md` handler is dispatched with `{ path }`; otherwise `handlerDispatcher.write(answer, response)` |
+
+## Markdown on the path of the page (`:210-237`)
+
+The page of a Content or of a Tag answers the document of `<path>.md` on its own path when the `Accept` header asks for markdown: `text/markdown` listed, with a quality that is not zero and not below the one of `text/html`; `*/*` does not ask for it (ssr, `routing.md`). The answer is the one of `MdHandler`: 200, `text/markdown; charset=utf-8`, `Vary: Accept`, no `Link` header.
+
+- The handler of the page is called first. A redirection it answers — `@HttpCode(302)` with a `Location` header, a status set on a `@Res({ passthrough: true })` response — is written as it is, without `Vary`.
+- Every other answer the module writes carries `Vary: Accept`, HTML or markdown.
+- A handler that answers itself (`@Res()` or `@Next()` without `passthrough`) is not negotiated: its answer has left when the routing looks at it, and it carries no `Vary`. A handler that redirects this way is answered as it is.
+- No option: it does not depend on `mdAlternate`. An error thrown by the handler of the page goes to `CmsExceptionFilter`, as before.
 
 `RequestUri` (`src/helpers/request-uri.ts`), measured on the build, 2026-12-09, for `originalUrl` `/a-propos?x=1`, `protocol` `https`, `hostname` `www.site.test`:
 

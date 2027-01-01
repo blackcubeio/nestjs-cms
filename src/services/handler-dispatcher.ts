@@ -18,7 +18,7 @@ import { ApplicationConfig, ExternalContextCreator, HttpAdapterHost, ModuleRef }
 import { ContextUtils } from '@nestjs/core/helpers/context-utils.js';
 import { RouteParamsFactory } from '@nestjs/core/router/route-params-factory.js';
 import type { NextFunction, Response } from 'express';
-import type { IHandlerCall, IResponseHeader } from '../interfaces/handler-dispatcher.interfaces';
+import type { IHandlerAnswer, IHandlerCall, IResponseHeader } from '../interfaces/handler-dispatcher.interfaces';
 import type { ISsrRequest } from '../interfaces/ssr-request.interfaces';
 import { HandlerExplorer } from './handler-explorer';
 
@@ -58,21 +58,22 @@ export class HandlerDispatcher {
     }
 
     /**
-     * Call the handler of a descriptor and write its answer.
+     * Call the handler of a descriptor without writing its answer.
      *
      * @param data what the handler is given, written on the request for the `@Cms*()` parameters
      * @param statusCode the status of an error page: it is set before the handler is called and replaces the one of
      *   `@HttpCode()`
+     * @returns what is left to write (`write()`), `null` when the handler answered itself
      * @throws Error when the mode of the descriptor is not `method`, or when its class is not a known handler
      */
-    async dispatch(
+    async call(
         descriptor: HandlerDescriptor,
         data: IHandlerData,
         request: ISsrRequest,
         response: Response,
         next: NextFunction,
         statusCode: number | null = null,
-    ): Promise<void> {
+    ): Promise<IHandlerAnswer | null> {
         const mode = descriptor.getMode();
 
         if (mode !== 'method') {
@@ -96,10 +97,46 @@ export class HandlerDispatcher {
         }
 
         const result = await handlerCall(request, response, next);
+        let answer: IHandlerAnswer | null = null;
 
         if (this.isResponseHandled(instance, method) === false && response.headersSent === false) {
-            await this.reply(instance[method], result, response, statusCode);
+            const callback = instance[method];
+            const declaredStatusCode = Reflect.getMetadata(HTTP_CODE_METADATA, callback) as number | undefined;
+
+            answer = {
+                callback,
+                result,
+                givenStatusCode: statusCode,
+                statusCode: statusCode ?? declaredStatusCode ?? response.statusCode,
+            };
         }
+
+        return answer;
+    }
+
+    /**
+     * Call the handler of a descriptor and write its answer (`call()`, then `write()`).
+     */
+    async dispatch(
+        descriptor: HandlerDescriptor,
+        data: IHandlerData,
+        request: ISsrRequest,
+        response: Response,
+        next: NextFunction,
+        statusCode: number | null = null,
+    ): Promise<void> {
+        const answer = await this.call(descriptor, data, request, response, next, statusCode);
+
+        if (answer !== null) {
+            await this.write(answer, response);
+        }
+    }
+
+    /**
+     * Write what a handler left to write.
+     */
+    async write(answer: IHandlerAnswer, response: Response): Promise<void> {
+        await this.reply(answer.callback, answer.result, response, answer.givenStatusCode);
     }
 
     /**

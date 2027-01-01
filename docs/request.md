@@ -7,6 +7,31 @@ response, where a view reads them without being given them: `xeo` and `ogUrl` wh
 when there are some. With `mdAlternate`, `mdAlternateUrl` is written the same way, and the answer carries
 `Link: <…>; rel="alternate"; type="text/markdown"`.
 
+## Markdown on the path of the page
+
+The page of a Content or of a Tag also answers its markdown version on its own path, when the `Accept` header of
+the request asks for it:
+
+```
+GET /about
+Accept: text/markdown
+
+200 OK
+Content-Type: text/markdown; charset=utf-8
+Vary: Accept
+```
+
+- The document is the one of `/about.md`.
+- Markdown is asked for when `text/markdown` is listed with a quality that is not zero and not below the one of
+  `text/html`. `*/*` and `text/*` do not ask for it: a browser keeps the HTML page.
+- The handler of the page is called first. When it answers a redirection (a 3xx status), the redirection is
+  written as it is.
+- Every other answer of the page, HTML or markdown, carries `Vary: Accept`.
+- A handler that writes its answer itself — `@Res()` without `passthrough` — is not negotiated: it has already
+  answered.
+
+There is no option, and `mdAlternate` does not change it.
+
 ## Language
 
 The language of a request is `request.locale`; it is absent when no language is set and the module has no

@@ -20,3 +20,14 @@ export interface IResponseHeader {
     name: string;
     value: string | (() => string);
 }
+
+/**
+ * What a handler left to write, when it does not answer itself: the method called, the value it returned, the
+ * status it was given (the one of an error page), and the status its answer is written with.
+ */
+export interface IHandlerAnswer {
+    callback: (...values: unknown[]) => unknown;
+    result: unknown;
+    givenStatusCode: number | null;
+    statusCode: number;
+}
