@@ -42,6 +42,9 @@ The language of a request is `request.locale`; it is absent when no language is 
   error pages are given in this language.
 - When a `Content` or a `Tag` is resolved: its language, when the site handles it. It is written in the cookie
   `locale` (`HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` on https, no lifetime).
+- When the `Type` of that element carries `noLanguage`: nothing is set, the language read before the route stays
+  and the cookie is left as it is. A language router is such an element: its handler reads `request.locale` and
+  redirects to the home page of that language.
 
 The site handles the active `Language` rows. `LocaleManager` is exported: `set(request, response, lang)` sets and
 keeps a language, a language switch for instance.

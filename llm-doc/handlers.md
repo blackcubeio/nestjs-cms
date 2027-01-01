@@ -56,7 +56,7 @@ A class is read first, then its methods (`:112-140`). For the same route, a hand
 | `@CmsSlug()` | `SLUG` = `'Slug'` | `Entities.Slug`, `null` when the page has no slug |
 | `@CmsException()` | `EXCEPTION` = `'Throwable'` | the `Error` an error handler answers; `null` in any other handler |
 
-- The refusal is thrown by dcore when the data of the handler are built (`dcore/src/services/handler-descriptor-factory.ts:95`, `:103`): the request is answered with the status 500, by the error page of the CMS when there is one.
+- The refusal is thrown by dcore when the data of the handler are built (`dcore/src/services/handler-descriptor-factory.ts:96`, `:104`): the request is answered with the status 500, by the error page of the CMS when there is one.
 - A decorator does two things: it declares what the method expects (metadata `blackcube:ssr:cms-parameters`, on the class, by method name, `:78-93`), and it gives the value when the handler is called — the first value of that type among `request.handlerData` (`:58-68`).
 - Any number of them, in any order, mixed with `@Req()`, `@Res()`, `@Query()`, `@Body()`...
 - On a parameter of a constructor: `A CMS parameter (Content) is a parameter of a handler method, not of a constructor`.

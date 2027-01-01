@@ -366,7 +366,7 @@
         },
         {
             "name": "nodeDcore_types",
-            "create": "CREATE TABLE `nodeDcore_types` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `handler` varchar(255) DEFAULT NULL,\n  `contentAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `tagAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `name` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+            "create": "CREATE TABLE `nodeDcore_types` (\n  `id` bigint(20) NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) NOT NULL,\n  `handler` varchar(255) DEFAULT NULL,\n  `contentAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `tagAllowed` bit(1) NOT NULL DEFAULT b'1',\n  `dateCreate` datetime NOT NULL,\n  `dateUpdate` datetime DEFAULT NULL,\n  `noLanguage` bit(1) NOT NULL DEFAULT b'0',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `name` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
             "rows": []
         },
         {
