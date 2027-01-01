@@ -172,7 +172,7 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
     /**
      * One request (`PsrSsrRoutingMiddleware::process()`). The language is read before the route is resolved
      * (`YiiSsrRoutingMiddleware::prepareRequest()`), and the one of the resolved Content or Tag is set before the
-     * SEO data are built (`prepareDispatch()`). The `Link` header of the markdown version is written before the
+     * SEO data are built (`prepareLanguage()`), unless its Type carries `noLanguage`: the language read first stays. The `Link` header of the markdown version is written before the
      * handler answers; `CmsExceptionFilter` takes it back when an error is answered (`resetDispatch()`).
      *
      * The page of a Content or of a Tag answers its markdown version when the `Accept` header asks for it
@@ -197,7 +197,7 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
             const slugId = this.extractSlugId(data);
             const languageId = this.locale.extractLanguageId(data);
 
-            if (this.localeEnabled === true && languageId !== null) {
+            if (this.localeEnabled === true && descriptor.isNoLanguage() === false && languageId !== null) {
                 await this.localeManager.set(request, response, languageId);
             }
 

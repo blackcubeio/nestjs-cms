@@ -18,7 +18,7 @@
 | 3 | `findHandler(uri.host, path)`: excluded prefix → nothing; special route; slug of the host → redirect or element |
 | 4 | no descriptor → `next()` |
 | 5 | `data = await descriptor.getData()`; the slug id and the language of the element are read from it |
-| 6 | with `locale` and a language: `localeManager.set(request, response, languageId)` |
+| 6 | with `locale`, a language, and a descriptor whose `isNoLanguage()` is `false`: `localeManager.set(request, response, languageId)`. The Type of the element carries `noLanguage` → nothing is set, `request.locale` stays the one of step 1 and the cookie is not written |
 | 7 | the SEO data are written (`prepareDispatch()`), and the `Link` header of the markdown version is appended |
 | 8 | `handlerDispatcher.call(descriptor, data, request, response, next)`: the handler is called. It answered itself (`null`) → nothing more |
 | 9 | for an element with a slug whose answer is not a redirection (`answer.statusCode` outside 300–399): `negotiatedMarkdownHandler(path, request.headers.accept ?? '')` of ssr, and `Vary: Accept` is appended |
@@ -89,7 +89,7 @@ A filter of the whole application (`@Catch()`, `extends BaseExceptionFilter`). I
 2. Not an HTTP context, or headers already sent → Nest answers.
 3. What the routing wrote for the page is taken back: `xeo`, `ogUrl`, `jsonLds`, `mdAlternateUrl` on the request and in the `locals`, and the `Link` header of the markdown version (`resetDispatch()`, `src/ssr-routing.middleware.ts:91-107`).
 4. `routeProvider.getErrorHandlerInfo(status)`: the handler of that exact code, else the first one whose range holds it. None → Nest answers.
-5. `handlerDescriptorFactory.fromError(route, localeManager.get(request))`: the first `Content` or `Tag` whose type has that route, in the language of the request first, then in any (`dcore/src/services/handler-descriptor-factory.ts:56-68`). None → Nest answers.
+5. `handlerDescriptorFactory.fromError(route, localeManager.get(request))`: the first `Content` or `Tag` whose type has that route, in the language of the request first, then in any (`dcore/src/services/handler-descriptor-factory.ts:57-69`). None → Nest answers.
 6. The Xeo of that element is written on the request and in the `locals` (`xeo`, `ogUrl`), without JSON-LD and without a markdown version (`prepareErrorDispatch()`, `:70-85`).
 7. The handler is dispatched with its data and the exception, and the status: `@CmsException()` gives the exception, the status replaces `@HttpCode()`.
 8. When the error page itself throws: `CMS error handler failed, default error page used instead` is logged with the stack, and Nest answers (`:73-88`).
