@@ -13,10 +13,12 @@ All notable changes to this project will be documented in this file.
   `@Res()` is not negotiated (`docs/request.md`, `llm-doc/request.md`).
 - `HandlerDispatcher.call()` calls a handler without writing its answer and `write()` writes it; `dispatch()` is
   the two in a row, as before.
+- A page whose type carries `noLanguage` leaves the language of the request as it is: the language of the element is
+  not set on it and the `locale` cookie is not written (`docs/request.md`, `llm-doc/request.md`).
 
 ### Changed
 
-- Requires `@blackcube/ssr` `^1.1`.
+- Requires `@blackcube/dcore` and `@blackcube/ssr` `^1.1`.
 
 ## [1.0.2] - 2026-12-31
 

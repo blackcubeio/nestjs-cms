@@ -30,7 +30,7 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/dcore": "^1.0",
+        "@blackcube/dcore": "^1.1",
         "@blackcube/fileprovider": "^1.0",
         "@blackcube/php-compat": "^1.0",
         "@blackcube/query": "^1.0",
