@@ -23,6 +23,15 @@ async function activateLanguage(id: string): Promise<void> {
 }
 
 /**
+ * Make every type of the site leave the language of its elements out of the request.
+ */
+async function leaveLanguageOut(): Promise<void> {
+    await ConnectionProvider.get()
+        .createCommand(`UPDATE \`${TABLE_PREFIX}types\` SET \`noLanguage\` = 1`)
+        .execute();
+}
+
+/**
  * The language the handler of a page was given, `null` when the request had none.
  */
 function readLocale(page: IGivenResponse): string | null {
@@ -90,6 +99,24 @@ dbDescribe('LocaleManager', () => {
         expect(next.headers).toEqual({ 'X-Locale': 'en', 'X-Scope': 'open' });
         expect(readLocale(securePage)).toBe('fr');
         expect(securePage.headers['Set-Cookie']).toBe('locale=fr; Path=/; HttpOnly; Secure; SameSite=Lax');
+    });
+
+    it('leaves the language of the request on a page whose type carries noLanguage', async () => {
+        await buildSsrSite(files, measured);
+        await activateLanguage('en');
+        await leaveLanguageOut();
+        application = await createSiteApplication({}, files.root);
+
+        const browser = await sendRequest(application, 'http://www.site.test/about', { 'Accept-Language': 'fr' });
+        const kept = await sendRequest(application, 'https://www.site.test/a-propos', { 'Cookie': 'locale=en' });
+        const nothing = await sendRequest(application, 'http://www.site.test/about');
+
+        expect(readLocale(browser)).toBe('fr');
+        expect(browser.headers['Set-Cookie']).toBeUndefined();
+        expect(readLocale(kept)).toBe('en');
+        expect(kept.headers['Set-Cookie']).toBeUndefined();
+        expect(readLocale(nothing)).toBeNull();
+        expect(nothing.headers['Set-Cookie']).toBeUndefined();
     });
 
     it('leaves the language of the request when the site does not handle the one of the page', async () => {

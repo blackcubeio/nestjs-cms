@@ -17,7 +17,7 @@ export class PageHandler {
 }
 ```
 
-The provider is listed in the `providers` of a module of the application. One instance serves the whole application: it is asked to Nest with `moduleRef.get(handlerClass, { strict: false })` (`src/services/handler-dispatcher.ts:89`).
+The provider is listed in the `providers` of a module of the application. One instance serves the whole application: it is asked to Nest with `moduleRef.get(handlerClass, { strict: false })` (`src/services/handler-dispatcher.ts:90`).
 
 ## `@RoutingHandler(options)` (`src/decorators/routing-handler.decorator.ts`)
 
@@ -56,7 +56,7 @@ A class is read first, then its methods (`:112-140`). For the same route, a hand
 | `@CmsSlug()` | `SLUG` = `'Slug'` | `Entities.Slug`, `null` when the page has no slug |
 | `@CmsException()` | `EXCEPTION` = `'Throwable'` | the `Error` an error handler answers; `null` in any other handler |
 
-- The refusal is thrown by dcore when the data of the handler are built (`dcore/src/services/handler-descriptor-factory.ts:95`, `:103`): the request is answered with the status 500, by the error page of the CMS when there is one.
+- The refusal is thrown by dcore when the data of the handler are built (`dcore/src/services/handler-descriptor-factory.ts:96`, `:104`): the request is answered with the status 500, by the error page of the CMS when there is one.
 - A decorator does two things: it declares what the method expects (metadata `blackcube:ssr:cms-parameters`, on the class, by method name, `:78-93`), and it gives the value when the handler is called — the first value of that type among `request.handlerData` (`:58-68`).
 - Any number of them, in any order, mixed with `@Req()`, `@Res()`, `@Query()`, `@Body()`...
 - On a parameter of a constructor: `A CMS parameter (Content) is a parameter of a handler method, not of a constructor`.
@@ -84,15 +84,17 @@ The providers are read once, when the registry is built. No file is scanned, not
 
 ## How a handler is called and answered (`HandlerDispatcher`, `src/services/handler-dispatcher.ts`)
 
-`await dispatch(descriptor, data, request, response, next, statusCode = null)` (`:68-103`):
+`await call(descriptor, data, request, response, next, statusCode = null): IHandlerAnswer | null` (`:69-115`) calls the handler without writing its answer:
 
 1. The mode of the descriptor must be `method`: otherwise `Unknown handler mode: <mode>`. Its class must be a known handler: otherwise `Unknown handler class: <name>`.
 2. The method is the one of the descriptor, `HandlerDispatcher.DEFAULT_METHOD` = `'handle'` without one.
 3. `request.handlerData = data`; with `statusCode`, `response.status(statusCode)`.
-4. The method is called by Nest (`ExternalContextCreator`, guards, interceptors and filters on, context type `http`): guards, interceptors, pipes and exception filters of the handler run, and the route parameters of Nest are given. The call is built once for a class and a method (`:108-136`).
-5. The answer is written unless the handler takes `@Res()` or `@Next()` without `passthrough`, or the headers are already sent (`:100-102`, `:142-149`).
+4. The method is called by Nest (`ExternalContextCreator`, guards, interceptors and filters on, context type `http`): guards, interceptors, pipes and exception filters of the handler run, and the route parameters of Nest are given. The call is built once for a class and a method (`:145-173`).
+5. It returns what is left to write, `null` when the handler takes `@Res()` or `@Next()` without `passthrough`, or when the headers are already sent (`:102-112`, `:179-186`). What is left to write is an `IHandlerAnswer` (`src/interfaces/handler-dispatcher.interfaces.ts:28-33`): `callback` (the method), `result` (what it returned), `givenStatusCode` (the `statusCode` of the call) and `statusCode`, the status the answer is written with: the given one, else the one of `@HttpCode()`, else the one of the response.
 
-Writing the answer (`reply()`, `:155-179`):
+`await write(answer, response)` (`:138-140`) writes it. `await dispatch(descriptor, data, request, response, next, statusCode = null)` (`:120-133`) is `call()` then `write()`: the error pages and the markdown version of a page use it. The routing calls the two apart, to look at the status in between (`request.md`).
+
+Writing the answer (`reply()`, `:192-216`):
 
 | Declared on the method | Effect |
 |---|---|

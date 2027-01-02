@@ -13,8 +13,8 @@ An application holds its handlers, its views and its own code only. A handler is
 | Package | `@blackcube/nestjs-cms` (`package.json`) |
 | Entry | `dist/index.cjs` (CommonJS), `dist/index.es.js` (ES module), `dist/types/index.d.ts` |
 | Runtime exports | 32 — modules `CmsModule`, `SsrModule`, `SettingsModule`; tokens `CMS_MODULE_OPTIONS`, `SSR_MODULE_OPTIONS`; decorators `RoutingHandler`, `CmsContent`, `CmsTag`, `CmsContentOrTag`, `CmsElement`, `CmsSlug`, `CmsException`; enum `CmsParameterType`; services `SettingsService`, `DcoreService`, `CsrfService`, `LocaleManager`, `HandlerExplorer`, `HandlerDispatcher`, `TypeRegistrar`; middlewares `SsrRoutingMiddleware`, `CsrfMiddleware`; filter `CmsExceptionFilter`; handlers `AbstractTextHandler`, `RobotsHandler`, `SitemapHandler`, `LlmHandler`, `LlmFullHandler`, `MdHandler`, `RedirectHandler`; helpers `RequestUri`, `AcceptLanguage` (`src/index.ts:7-49`) |
-| Types | `ICmsModuleOptions`, `ISsrModuleOptions`, `ISsrRequest`, `IRoutingHandlerOptions`, `ICmsParameter`, `IExploredHandler`, `IHandlerCall`, `IResponseHeader` |
-| Dependencies | `@blackcube/dcore`, `@blackcube/fileprovider`, `@blackcube/query`, `@blackcube/ssr`, `@blackcube/php-compat` (^1.0), `cookie-parser` (^1.4.7) |
+| Types | `ICmsModuleOptions`, `ISsrModuleOptions`, `ISsrRequest`, `IRoutingHandlerOptions`, `ICmsParameter`, `IExploredHandler`, `IHandlerAnswer`, `IHandlerCall`, `IResponseHeader` |
+| Dependencies | `@blackcube/fileprovider`, `@blackcube/query`, `@blackcube/php-compat` (^1.0), `@blackcube/dcore`, `@blackcube/ssr` (^1.1), `cookie-parser` (^1.4.7) |
 | Peer dependencies | `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express` (^12.1.3), `@nestjs/config` (^12.0.0), `reflect-metadata` (^0.2.2) |
 | HTTP platform | Express only (`ExpressAdapter`, `cookie-parser`, `response.locals`) |
 | Database | the one of `@blackcube/query`: MySQL |
@@ -31,6 +31,7 @@ An application holds its handlers, its views and its own code only. A handler is
 8. A setting that is not given as an option is read from the environment under the names of a PHP Blackcube application (`DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_TABLE_PREFIX`, `APP_TIMEZONE`, `FILESYSTEM_LOCAL_PATH`).
 9. Every request but `GET`, `HEAD` and `OPTIONS` carries the CSRF token: field `_csrf` or header `X-CSRF-Token`.
 10. Everything that reads the database is a promise: `await`.
+11. The page of a Content or of a Tag answers its markdown version on its own path for `Accept: text/markdown`, unless its handler answers a redirection or answers itself with `@Res()` (`request.md`).
 
 ## Parts
 

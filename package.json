@@ -1,6 +1,6 @@
 {
     "name": "@blackcube/nestjs-cms",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "description": "Blackcube NestJS cms: the Blackcube CMS in a NestJS application — one module that reads its settings, gives dcore its connection and its files, mounts the routing of the pages, and writes and checks the CSRF token",
     "author": "Philippe Gaultier <philippe@blackcube.io>",
     "license": "BSD-3-Clause",
@@ -30,11 +30,11 @@
         "CHANGELOG.md"
     ],
     "dependencies": {
-        "@blackcube/dcore": "^1.0",
+        "@blackcube/dcore": "^1.1",
         "@blackcube/fileprovider": "^1.0",
         "@blackcube/php-compat": "^1.0",
         "@blackcube/query": "^1.0",
-        "@blackcube/ssr": "^1.0",
+        "@blackcube/ssr": "^1.1",
         "cookie-parser": "^1.4.7"
     },
     "devDependencies": {

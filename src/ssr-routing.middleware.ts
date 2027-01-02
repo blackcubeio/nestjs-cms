@@ -4,7 +4,7 @@
  * @link https://www.blackcube.io
  */
 
-import { Dcore, Entities, HandlerDescriptorFactory, type IHandlerData, JsonLdBuilder, Xeo } from '@blackcube/dcore';
+import { Dcore, Entities, type HandlerDescriptor, HandlerDescriptorFactory, type IHandlerData, JsonLdBuilder, Xeo } from '@blackcube/dcore';
 import { AbstractSsrRouting, type IRequestUri, Locale } from '@blackcube/ssr';
 import { Inject, Injectable, type NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Response } from 'express';
@@ -172,8 +172,14 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
     /**
      * One request (`PsrSsrRoutingMiddleware::process()`). The language is read before the route is resolved
      * (`YiiSsrRoutingMiddleware::prepareRequest()`), and the one of the resolved Content or Tag is set before the
-     * SEO data are built (`prepareDispatch()`). The `Link` header of the markdown version is written before the
+     * SEO data are built (`prepareLanguage()`), unless its Type carries `noLanguage`: the language read first stays. The `Link` header of the markdown version is written before the
      * handler answers; `CmsExceptionFilter` takes it back when an error is answered (`resetDispatch()`).
+     *
+     * The page of a Content or of a Tag answers its markdown version when the `Accept` header asks for it
+     * (`negotiatedMarkdownHandler()`): its handler is called first, and a redirection it answers is what the caller
+     * receives. Otherwise the document of `{path}.md` is written in place of what the handler left to write, without
+     * the headers it set, and the answer carries `Vary: Accept`. A handler that answers itself (`@Res()`) has already
+     * answered: nothing is changed to its answer.
      */
     protected async process(request: ISsrRequest, response: Response, next: NextFunction): Promise<void> {
         if (this.localeEnabled === true) {
@@ -191,7 +197,7 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
             const slugId = this.extractSlugId(data);
             const languageId = this.locale.extractLanguageId(data);
 
-            if (this.localeEnabled === true && languageId !== null) {
+            if (this.localeEnabled === true && descriptor.isNoLanguage() === false && languageId !== null) {
                 await this.localeManager.set(request, response, languageId);
             }
 
@@ -201,7 +207,34 @@ export class SsrRoutingMiddleware extends AbstractSsrRouting implements NestMidd
                 response.append('Link', this.formatMdAlternateLink(mdAlternateUrl));
             }
 
-            await this.handlerDispatcher.dispatch(descriptor, data, request, response, next);
+            const headerNames = response.getHeaderNames();
+            const answer = await this.handlerDispatcher.call(descriptor, data, request, response, next);
+
+            if (answer !== null) {
+                const isRedirect = answer.statusCode >= 300 && answer.statusCode < 400;
+                const negotiated = slugId !== null && isRedirect === false;
+                const markdownDescriptor = negotiated === true ? this.negotiatedMarkdownHandler(path, request.headers.accept ?? '') : null;
+
+                if (markdownDescriptor !== null) {
+                    for (const name of response.getHeaderNames()) {
+                        if (headerNames.includes(name) === false) {
+                            response.removeHeader(name);
+                        }
+                    }
+
+                    this.resetDispatch(request, response);
+                }
+
+                if (negotiated === true) {
+                    response.append('Vary', 'Accept');
+                }
+
+                if (markdownDescriptor !== null) {
+                    await this.handlerDispatcher.dispatch(markdownDescriptor, await markdownDescriptor.getData(), request, response, next);
+                } else {
+                    await this.handlerDispatcher.write(answer, response);
+                }
+            }
         }
     }
 }
